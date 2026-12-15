@@ -1,6 +1,10 @@
 import { lazy, memo, Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
+import {
+  Environment,
+  Lightformer,
+  PerformanceMonitor,
+} from "@react-three/drei";
 import * as THREE from "three";
 import type { RefObject } from "react";
 import type { State } from "../world/physics";
@@ -53,7 +57,11 @@ const DPR: Record<Tier, number | [number, number]> = {
   medium: [1, 1.5],
   low: 1,
 };
-const SHADOW_MAP: Record<Tier, number> = { high: 4096, medium: 2048, low: 1024 };
+const SHADOW_MAP: Record<Tier, number> = {
+  high: 4096,
+  medium: 2048,
+  low: 1024,
+};
 
 function Headlights({ mood }: { mood: Mood }) {
   const target = useMemo(() => new THREE.Object3D(), []);
@@ -107,14 +115,15 @@ function World({
     }
     const chase = cameraMode === "chase" && !reduced && !intro;
     if (chase) {
+      const distance = window.innerWidth < window.innerHeight ? 10 : 8.4;
       cameraPosition.set(
-        s.x - Math.sin(s.heading) * 15,
-        9 + s.y,
-        s.z - Math.cos(s.heading) * 15,
+        s.x - Math.sin(s.heading) * distance,
+        2.65 + s.y,
+        s.z - Math.cos(s.heading) * distance,
       );
       target.set(
         s.x + Math.sin(s.heading) * 5,
-        1 + s.y,
+        0.66 + s.y,
         s.z + Math.cos(s.heading) * 5,
       );
     } else if (intro && !reduced) {
@@ -132,7 +141,10 @@ function World({
       cameraPosition.set(s.x + 36, intro ? 48 : 38, s.z + 42);
       target.set(s.x, intro ? 0 : 1, s.z - 5);
     }
-    const blend = reduced ? 1 : 1 - Math.exp(-Math.min(delta, 0.05) * 3);
+    const blend =
+      reduced || (chase && camera.position.y > 10)
+        ? 1
+        : 1 - Math.exp(-Math.min(delta, 0.08) * (chase ? 8 : 3));
     camera.position.lerp(cameraPosition, blend);
     look.lerp(target, blend);
     // A little shake on nitro in the chase view.
@@ -284,8 +296,7 @@ function Circuit(props: Props) {
   const [pinned] = useState(pinnedTier);
   const [adaptive, setAdaptive] = useState<Tier>(deviceTier);
   const tier: Tier = pinned ?? (props.low ? "low" : adaptive);
-  const stepDown = () =>
-    setAdaptive((t) => (t === "high" ? "medium" : "low"));
+  const stepDown = () => setAdaptive((t) => (t === "high" ? "medium" : "low"));
   return (
     <Canvas
       shadows={tier === "low" ? false : "percentage"}

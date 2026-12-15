@@ -24,3 +24,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+## Ferrari audio
+public/ferrari.mp3 contains an excerpt of [Ferrari 458 Speciale with F1 Exhaust FLAMES & Revs](https://www.youtube.com/watch?v=nltPXKAN6BI) by TvdL Films, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), sourced via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ferrari_458_Speciale_-_engine_and_exhaust_sound_%28YouTube_nltPXKAN6BI%29.opus). Transcoded, trimmed, gain adjusted, looped and pitch shifted in playback.

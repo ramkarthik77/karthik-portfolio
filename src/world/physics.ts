@@ -39,6 +39,8 @@ export type State = {
   /** Nitro tank, 0–1. Drains while boosting, refills over time and faster while drifting. */
   nitro: number;
   boosting: boolean;
+  throttle: number;
+  flame: number;
   /** Sideways speed in m/s; large values mean the tyres are sliding. */
   slip: number;
 };
@@ -59,6 +61,8 @@ export const createState = (): State => ({
   time: 0,
   nitro: 1,
   boosting: false,
+  throttle: 0,
+  flame: 0,
   slip: 0,
 });
 export function respawn(s: State) {
@@ -120,6 +124,17 @@ export function step(s: State, input: Controls, vehicle: Vehicle, dt: number) {
     input.boost &&
     input.throttle > 0 &&
     (s.boosting ? s.nitro > 0 : s.nitro > 0.1);
+  const launch = input.throttle > 0 && s.throttle <= 0;
+  const lift =
+    input.throttle <= 0 && s.throttle > 0 && Math.hypot(s.vx, s.vz) > 6;
+  s.throttle = input.throttle;
+  s.flame = boosting
+    ? 1.24
+    : launch
+      ? 0.96
+      : lift
+        ? 0.68
+        : Math.max(0, s.flame - dt * 1.95);
   s.boosting = boosting;
   s.steering +=
     (clamp(input.steering, -1, 1) - s.steering) * Math.min(1, dt * 8);
@@ -153,11 +168,7 @@ export function step(s: State, input: Controls, vehicle: Vehicle, dt: number) {
               ? 0.25
               : 0.75) * dt,
     );
-    forward = clamp(
-      forward,
-      -8,
-      boosting ? 32 : vehicle === "bike" ? 25 : 22,
-    );
+    forward = clamp(forward, -8, boosting ? 32 : vehicle === "bike" ? 25 : 22);
     lateral *= Math.exp(-grip * dt);
     s.slip = lateral;
     const drifting = Math.abs(lateral) > 4 && Math.abs(forward) > 6;

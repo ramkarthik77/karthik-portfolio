@@ -1,3 +1,5 @@
+import { createEngine } from "./world/engine";
+
 import {
   Component,
   lazy,
@@ -18,6 +20,7 @@ import DestinationContent from "./world/DestinationContent";
 import "./motorsport.css";
 import "./experience-enhancements.css";
 import "./storytelling.css";
+import "./gold.css";
 const Profile = lazy(() => import("./Profile"));
 const Circuit = lazy(() => import("./components/Circuit"));
 class SceneBoundary extends Component<
@@ -75,12 +78,12 @@ export default function App() {
     saved("kg.vehicle.v1", ["car", "bike"], "car"),
   );
   const [mood, setMood] = useState<Mood>(() =>
-    saved("kg.mood.v1", ["sunset", "night", "day"], "sunset"),
+    saved("kg.mood.v1", ["sunset", "night", "day"], "night"),
   );
   const [garage, setGarage] = useState<Garage>(loadGarage);
   useEffect(() => saveGarage(garage), [garage]);
   const [mode, setMode] = useState<DriveMode>("free"),
-    [cameraMode, setCameraMode] = useState<CameraMode>("orbit"),
+    [cameraMode, setCameraMode] = useState<CameraMode>("chase"),
     [low, setLow] = useState(false);
   const [reduced, setReduced] = useState(
       () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -101,11 +104,8 @@ export default function App() {
   }, []);
   const [visited, setVisited] = useState<number[]>([]),
     [sound, setSound] = useState(false);
-  const audio = useRef<{
-    context: AudioContext;
-    osc: OscillatorNode;
-    gain: GainNode;
-  } | null>(null);
+  const audio = useRef<ReturnType<typeof createEngine> | null>(null);
+  const lite = useRef<HTMLCanvasElement>(null);
   const paused =
     intro || classic || menu !== null || stop !== null || manualPause;
   const visit = useCallback((i: number) => {
@@ -160,6 +160,7 @@ export default function App() {
     setStop(null);
   }
   function start(tour = false) {
+    if (!audio.current) toggleSound();
     setIntro(false);
     setManualPause(false);
     setMode(tour ? "tour" : "free");
@@ -168,50 +169,48 @@ export default function App() {
   }
   function toggleSound() {
     if (!audio.current) {
-      try {
-        const context = new AudioContext(),
-          osc = context.createOscillator(),
-          gain = context.createGain(),
-          filter = context.createBiquadFilter();
-        osc.type = "sawtooth";
-        osc.frequency.value = 45;
-        filter.type = "lowpass";
-        filter.frequency.value = 240;
-        gain.gain.value = 0;
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(context.destination);
-        osc.start();
-        audio.current = { context, osc, gain };
-      } catch {
-        return;
-      }
+      const engine = createEngine();
+      audio.current = engine;
+      engine.ready.catch(() => {
+        void engine.context.close();
+        audio.current = null;
+        setSound(false);
+      });
     }
     void audio.current.context.resume();
-    setSound((v) => !v);
+    setSound((x) => !x);
   }
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      const a = audio.current;
-      if (a) {
-        const speed = Math.hypot(game.state.current.vx, game.state.current.vz);
-        a.osc.frequency.setTargetAtTime(
-          (vehicle === "bike" ? 65 : 40) + speed * 4,
-          a.context.currentTime,
-          0.1,
+    let id = 0;
+    function tick() {
+      audio.current?.update(
+        game.state.current,
+        sound && !paused && !document.hidden,
+      );
+      id = requestAnimationFrame(tick);
+    }
+    tick();
+    return () => cancelAnimationFrame(id);
+  }, [game.state, paused, sound]);
+  useEffect(() => {
+    if (!flat || classic || cameraMode !== "chase") return;
+    let active = true,
+      release: (() => void) | undefined;
+    import("./world/model.js").then(({ liteTrack }) => {
+      if (active && lite.current)
+        release = liteTrack(
+          lite.current,
+          game.state,
+          destinations,
+          paints[garage.paint].body,
+          vehicle === "bike",
         );
-        a.gain.gain.setTargetAtTime(
-          sound && !paused && !document.hidden ? 0.025 : 0,
-          a.context.currentTime,
-          0.12,
-        );
-      }
-      frame = requestAnimationFrame(update);
+    });
+    return () => {
+      active = false;
+      release?.();
     };
-    frame = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(frame);
-  }, [sound, paused, vehicle, game.state]);
+  }, [flat, classic, cameraMode, game.state, garage.paint, vehicle]);
   useEffect(
     () => () => {
       void audio.current?.context.close();
@@ -228,12 +227,18 @@ export default function App() {
     game.snapshot.vx * Math.sin(game.snapshot.heading) +
     game.snapshot.vz * Math.cos(game.snapshot.heading);
   const bands = [0, 28, 48, 66, 84, 100, 130];
-  const gearIndex = Math.max(1, bands.findIndex((b) => speed < b));
-  const gear = along < -0.5 ? "R" : speed < 2 ? "N" : String(Math.min(gearIndex, 6));
+  const gearIndex = Math.max(
+    1,
+    bands.findIndex((b) => speed < b),
+  );
+  const gear =
+    along < -0.5 ? "R" : speed < 2 ? "N" : String(Math.min(gearIndex, 6));
   const lo = bands[gearIndex - 1] ?? 0,
     hi = bands[gearIndex] ?? 130;
   const rpm =
-    speed < 2 ? 0.12 : Math.min(1, 0.28 + (0.72 * (speed - lo)) / Math.max(1, hi - lo));
+    speed < 2
+      ? 0.12
+      : Math.min(1, 0.28 + (0.72 * (speed - lo)) / Math.max(1, hi - lo));
   const nitro = game.snapshot.nitro,
     boosting = !paused && game.snapshot.boosting;
   if (classic)
@@ -250,7 +255,9 @@ export default function App() {
   return (
     <div className={`motor-park theme-${mood}`}>
       <div
-        className={"speed-lines" + (boosting && !reduced && !intro ? " on" : "")}
+        className={
+          "speed-lines" + (boosting && !reduced && !intro ? " on" : "")
+        }
         aria-hidden="true"
       />
       <a
@@ -269,7 +276,9 @@ export default function App() {
         tabIndex={-1}
         aria-label="Driving area. WASD or arrows to drive, space to brake or drift, shift for nitro, E to interact, M for map."
       >
-        {flat ? (
+        {flat && cameraMode === "chase" ? (
+          <canvas className="kg-lite" ref={lite} />
+        ) : flat ? (
           <div className="flat-world">
             <ParkMap
               state={game.snapshot}
@@ -371,11 +380,21 @@ export default function App() {
           </button>
         </div>
       </header>
-      {showGuide && <aside className="driving-guide" aria-label="Driving controls"><strong>Explore your way</strong><p>Use WASD or arrow keys to drive, E to explore a nearby destination, and M for the map. On touch devices use the on-screen controls. You can always select Quick profile for a standard accessible view.</p><button onClick={() => setShowGuide(false)}>Close guide</button></aside>}
+      {showGuide && (
+        <aside className="driving-guide" aria-label="Driving controls">
+          <strong>Explore your way</strong>
+          <p>
+            Use WASD or arrow keys to drive, E to explore a nearby destination,
+            and M for the map. On touch devices use the on-screen controls. You
+            can always select Quick profile for a standard accessible view.
+          </p>
+          <button onClick={() => setShowGuide(false)}>Close guide</button>
+        </aside>
+      )}
       <div className="park-status">
         <span className="live-dot" />
         {flat
-          ? "2D driving · 3D unavailable on this device"
+          ? "Lightweight 3D"
           : mode === "tour"
             ? "GUIDED TOUR"
             : manualPause
@@ -394,33 +413,36 @@ export default function App() {
       )}
       {intro ? (
         <section className="welcome-card">
-          <p className="park-eyebrow">
-            AEM CLOUD ARCHITECT · 16+ YEARS · 100+ SITES
-          </p>
+          <p className="park-eyebrow">07 / AEM CLOUD ARCHITECT</p>
           <h1>
-            Engineering the future
+            KARTHIK
             <br />
-            beyond the finish line<span>.</span>
+            <span>GUDURI</span>
           </h1>
           <p>
-            I’m Karthik Guduri, an AEM Cloud Architect leading the platform
-            behind 100+ enterprise sites.
-            <br className="desktop-break" /> Drive through my world of cloud
-            platforms and AI, or read the quick profile.
+            I lead the AEM platform behind 100+ enterprise sites.
+            <br />
+            16+ years in engineering, from Adobe to AbbVie.
           </p>
           <div className="welcome-actions">
             <button className="park-primary" onClick={() => start()}>
               Let’s drive <span>↗</span>
             </button>
             <button onClick={() => start(true)}>Show me around →</button>
-            <button className="welcome-profile" onClick={() => setClassic(true)}>
+            <button
+              className="welcome-profile"
+              onClick={() => setClassic(true)}
+            >
               Quick profile ↗
             </button>
           </div>
           <div className="welcome-controls">
-            <kbd>W A S D</kbd>
-            <span>or arrow keys to explore</span>
-            <span className="touch-welcome">Touch controls included</span>
+            <button
+              className="kg-open"
+              onClick={async () => (await import("./world/model.js")).showCar()}
+            >
+              EXPLORE CAR IN 3D ↗
+            </button>
           </div>
         </section>
       ) : (
@@ -456,15 +478,39 @@ export default function App() {
             )}
           </section>
           <aside
-            className={"speedometer racing-hud" + (boosting ? " is-boosting" : "")}
+            className={
+              "speedometer racing-hud" + (boosting ? " is-boosting" : "")
+            }
             aria-label={`${speed} kilometres per hour, gear ${gear}, nitro ${Math.round(nitro * 100)} percent`}
           >
             <div className="tach" aria-hidden="true">
               <svg viewBox="0 0 120 120">
                 <g transform="rotate(135 60 60)">
-                  <circle className="tach-track" cx="60" cy="60" r="50" pathLength="100" strokeDasharray="75 100" />
-                  <circle className="tach-red" cx="60" cy="60" r="50" pathLength="100" strokeDasharray="10 100" strokeDashoffset="-65" />
-                  <circle className="tach-fill" cx="60" cy="60" r="50" pathLength="100" strokeDasharray={`${(75 * rpm).toFixed(1)} 100`} />
+                  <circle
+                    className="tach-track"
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    pathLength="100"
+                    strokeDasharray="75 100"
+                  />
+                  <circle
+                    className="tach-red"
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    pathLength="100"
+                    strokeDasharray="10 100"
+                    strokeDashoffset="-65"
+                  />
+                  <circle
+                    className="tach-fill"
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    pathLength="100"
+                    strokeDasharray={`${(75 * rpm).toFixed(1)} 100`}
+                  />
                 </g>
               </svg>
               <span className="gear">{gear}</span>
@@ -560,7 +606,8 @@ export default function App() {
             </div>
           )}
           <div className="desktop-drive-help">
-            <kbd>WASD</kbd> drive <kbd>SPACE</kbd> brake / drift <kbd>SHIFT</kbd> nitro
+            <kbd>WASD</kbd> drive <kbd>SPACE</kbd> brake / drift{" "}
+            <kbd>SHIFT</kbd> nitro
           </div>
         </>
       )}
@@ -652,7 +699,10 @@ export default function App() {
                 <button
                   key={k}
                   className="swatch"
-                  style={{ ["--swatch" as string]: paints[k].body, ["--swatch-accent" as string]: paints[k].accent }}
+                  style={{
+                    ["--swatch" as string]: paints[k].body,
+                    ["--swatch-accent" as string]: paints[k].accent,
+                  }}
                   aria-pressed={garage.paint === k}
                   aria-label={paints[k].name}
                   title={paints[k].name}
@@ -665,8 +715,12 @@ export default function App() {
               {(Object.keys(glows) as Glow[]).map((k) => (
                 <button
                   key={k}
-                  className={"swatch" + (k === "off" ? " swatch-off" : " swatch-glow")}
-                  style={{ ["--swatch" as string]: glows[k].color || "transparent" }}
+                  className={
+                    "swatch" + (k === "off" ? " swatch-off" : " swatch-glow")
+                  }
+                  style={{
+                    ["--swatch" as string]: glows[k].color || "transparent",
+                  }}
                   aria-pressed={garage.glow === k}
                   aria-label={`Underglow: ${glows[k].name}`}
                   title={glows[k].name}
@@ -683,7 +737,9 @@ export default function App() {
               <input
                 type="checkbox"
                 checked={garage.livery}
-                onChange={(e) => setGarage((g) => ({ ...g, livery: e.target.checked }))}
+                onChange={(e) =>
+                  setGarage((g) => ({ ...g, livery: e.target.checked }))
+                }
               />
             </label>
             <fieldset>
@@ -722,12 +778,24 @@ export default function App() {
             <button onClick={toggleSound} aria-pressed={sound}>
               {sound ? "Mute engine sound" : "Enable engine sound"}
             </button>
+            <p>
+              Audio •{" "}
+              <a href="https://www.youtube.com/watch?v=nltPXKAN6BI">
+                Ferrari 458 Speciale with F1 Exhaust FLAMES &amp; Revs by TvdL
+                Films
+              </a>{" "}
+              ·{" "}
+              <a href="https://creativecommons.org/licenses/by/3.0/">
+                CC BY 3.0
+              </a>{" "}
+              · Excerpted, looped and pitch adjusted.
+            </p>
             <h3>How to explore</h3>
             <p>
-              WASD or arrows: steer, accelerate and reverse. Space: brake;
-              hold it while steering to drift. Shift: nitro, which refills over
-              time and faster while you drift. E: visit a nearby destination.
-              M: map. R: respawn.
+              WASD or arrows: steer, accelerate and reverse. Space: brake; hold
+              it while steering to drift. Shift: nitro, which refills over time
+              and faster while you drift. E: visit a nearby destination. M: map.
+              R: respawn.
             </p>
             <p>
               Drive the track through all four checkpoints to complete a timed

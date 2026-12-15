@@ -4,6 +4,7 @@ import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import type { State } from "./physics";
 import type { Vehicle } from "./config";
+import { car } from "./model.js";
 import StreetCar from "./StreetCar";
 import type { RefObject } from "react";
 export function Block({
@@ -171,6 +172,34 @@ function Wheel({
     </group>
   );
 }
+function Formula({
+  state,
+  paint,
+  accent,
+  livery,
+  glow,
+}: {
+  state: RefObject<State>;
+  paint: string;
+  accent: string;
+  livery: boolean;
+  glow: string;
+}) {
+  const model = useMemo(
+    () => car(paint, accent, livery, glow),
+    [paint, accent, livery, glow],
+  );
+  useFrame((_, dt) => {
+    const v = state.current;
+    model.advance(
+      v.vx * Math.sin(v.heading) + v.vz * Math.cos(v.heading),
+      v.steering,
+      dt,
+    );
+    model.flame(v.flame);
+  });
+  return <primitive object={model} />;
+}
 export default function Vehicles({
   kind,
   state,
@@ -192,6 +221,16 @@ export default function Vehicles({
   /** Underglow brightness; dimmer in daylight. */
   glowLevel?: number;
 }) {
+  if (kind === "car" && state)
+    return (
+      <Formula
+        state={state}
+        paint={paint}
+        accent={accent}
+        livery={livery}
+        glow={glow}
+      />
+    );
   return kind === "car" ? (
     <StreetCar
       body={paint}
@@ -224,7 +263,13 @@ export default function Vehicles({
               toneMapped={false}
             />
           </mesh>
-          <pointLight position={[0, 0.3, 0]} color={glow} intensity={5} distance={4} decay={2} />
+          <pointLight
+            position={[0, 0.3, 0]}
+            color={glow}
+            intensity={5}
+            distance={4}
+            decay={2}
+          />
         </>
       )}
       <mesh position={[0, 1.5, 0.72]} rotation={[0.4, 0, 0]}>

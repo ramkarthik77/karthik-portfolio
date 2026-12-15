@@ -6,7 +6,7 @@ export const paints = {
   midnight: { name: "Midnight blue", body: "#1a3bd6", accent: "#2ee6ff", caliper: "#ff3b3b" },
   toxic: { name: "Toxic green", body: "#6fe02a", accent: "#101316", caliper: "#ffd400" },
   pearl: { name: "Pearl white", body: "#eceef1", accent: "#ff2d55", caliper: "#ff2d55" },
-  stealth: { name: "Stealth black", body: "#16191d", accent: "#ff7a1a", caliper: "#ff7a1a" },
+  stealth: { name: "Stealth black", body: "#16191d", accent: "#efae45", caliper: "#efae45" },
 } as const;
 export type Paint = keyof typeof paints;
 
@@ -20,7 +20,7 @@ export const glows = {
 export type Glow = keyof typeof glows;
 
 export type Garage = { paint: Paint; glow: Glow; livery: boolean };
-export const defaultGarage: Garage = { paint: "inferno", glow: "cyan", livery: true };
+export const defaultGarage: Garage = { paint: "stealth", glow: "off", livery: true };
 
 const KEY = "kg.garage.v1";
 export function loadGarage(): Garage {
