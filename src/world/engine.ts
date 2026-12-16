@@ -1,7 +1,7 @@
 import type { State } from "./physics";
 
 export function engineFrame(speed: number, throttle: number, boost: boolean) {
-  const kmh = Math.round(speed * 3.6);
+  const kmh = Math.max(0, Math.round(speed * 3.6));
   const bands = [0, 28, 48, 66, 84, 100, 130];
   const gear = Math.min(6, bands.filter((x) => kmh >= x).length);
   const rev = Math.min(
@@ -24,15 +24,24 @@ export function createEngine() {
   gain.gain.value = 0;
   gain.connect(context.destination);
   const layers: { node: AudioBufferSourceNode; vol: GainNode }[] = [];
+  const tone = context.createBiquadFilter();
+  tone.type = 'lowpass';
+  tone.frequency.value = 900;
+  tone.connect(gain);
+  let lastThrottle = 0, lastGear = 1, shiftUntil = 0, popAt = -10;
+  let recording: AudioBuffer | undefined;
   const ready = fetch("/ferrari.mp3")
     .then((r) => r.arrayBuffer())
     .then((b) => context.decodeAudioData(b))
     .then((buffer) => {
       if (context.state === "closed") return;
+      recording = buffer;
       // Crossfade the tail of each excerpt into its leading samples.
       for (const [start, end] of [
         [0.4, 3.9],
-        [10.7, 11.58],
+        [4.0, 7.2],
+        [7.2, 10.7],
+        [10.0, 11.58],
       ]) {
         const len = Math.floor((end - start) * buffer.sampleRate),
           fade = Math.floor(0.085 * buffer.sampleRate),
@@ -56,22 +65,42 @@ export function createEngine() {
         node.buffer = loop;
         node.loop = true;
         vol.gain.value = 0;
-        node.connect(vol).connect(gain);
-        node.start();
+        node.connect(vol).connect(tone);
+        node.start(0, (layers.length * 0.37) % loop.duration);
         layers.push({ node, vol });
       }
     });
   function update(s: State, audible: boolean) {
     const now = context.currentTime,
       frame = engineFrame(Math.hypot(s.vx, s.vz), s.throttle, s.boosting);
-    gain.gain.setTargetAtTime(audible ? frame.volume : 0, now, 0.045);
+    const speed = Math.hypot(s.vx, s.vz);
+    const load = Math.max(0, s.throttle);
+    if (frame.gear !== lastGear) shiftUntil = now + 0.14;
+    if (audible && recording && lastThrottle > 0.5 && load < 0.1 && speed > 6 && now - popAt > 0.45) {
+      const burst = context.createBufferSource(), envelope = context.createGain();
+      burst.buffer = recording;
+      burst.playbackRate.value = 0.85 + Math.random() * 0.3;
+      envelope.gain.setValueAtTime(0, now);
+      envelope.gain.linearRampToValueAtTime(0.22, now + 0.025);
+      envelope.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      burst.connect(envelope).connect(gain);
+      burst.start(now, 10.7, 0.24);
+      burst.onended = () => { burst.disconnect(); envelope.disconnect(); };
+      popAt = now;
+    }
+    lastThrottle = load; lastGear = frame.gear;
+    const shifting = now < shiftUntil;
+    const variation = 1 + 0.018 * Math.sin(now * 2.3) + 0.009 * Math.sin(now * 5.7);
+    tone.frequency.setTargetAtTime(700 + 4200 * load + 1600 * frame.mix, now, 0.12);
+    gain.gain.setTargetAtTime(audible ? frame.volume * (shifting ? 0.68 : 1) : 0, now, 0.045);
+    const position = Math.min(3, frame.mix * (1.5 + 1.5 * load));
     layers.forEach(({ node, vol }, i) => {
       node.playbackRate.setTargetAtTime(
-        i ? frame.rate : 0.93 + frame.mix * 0.41,
+        (i ? frame.rate * (0.94 + i * 0.035) : 0.93 + frame.mix * 0.41) * variation * (shifting ? 0.87 : 1),
         now,
         0.055,
       );
-      vol.gain.setTargetAtTime(i ? frame.mix : 1 - frame.mix, now, 0.07);
+      vol.gain.setTargetAtTime(Math.sqrt(Math.max(0, 1 - Math.abs(position - i))) * 0.75, now, 0.12);
     });
   }
   return { context, ready, update };
