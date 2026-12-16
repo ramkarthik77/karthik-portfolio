@@ -22,7 +22,7 @@ function seo(): Plugin {
     '@type': 'Person',
     name: profile.name,
     alternateName: profile.fullName,
-    jobTitle: profile.role,
+    jobTitle: current.role,
     url,
     image,
     worksFor: { '@type': 'Organization', name: current.company },
@@ -53,12 +53,14 @@ function seo(): Plugin {
         <h1>${esc(profile.name)} — ${esc(profile.role)}</h1>
         <p>${esc(profile.tagline)}</p>
         ${profile.about.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
+        <h2>Architecture and leadership</h2>
+        <ul>${[...profile.whatIDo, ...profile.leadership].map((entry) => `<li><strong>${esc(entry.title)}</strong> — ${esc(entry.body)}</li>`).join('')}</ul>
         <h2>Career</h2>
         <ul>${profile.career.map((job) => `<li><strong>${esc(job.company)}</strong> — ${esc(job.role)} (${esc(job.period)})</li>`).join('')}</ul>
         <h2>Selected work</h2>
-        <ul>${profile.work.map((w) => `<li><strong>${esc(w.title)}</strong> (${esc(w.org)}): ${esc(w.body)}</li>`).join('')}</ul>
+        <ul>${profile.work.map((w) => `<li><strong>${esc(w.title)}</strong> (${esc(w.org)}): ${esc(w.body)} ${esc(w.decision)} ${esc(w.outcome)}</li>`).join('')}</ul>
         <h2>Building with AI</h2>
-        <ul>${profile.products.map((p) => `<li><strong>${esc(p.title)}</strong> — ${esc(p.body)}</li>`).join('')}</ul>
+        <ul>${profile.products.map((p) => `<li><strong>${esc(p.title)}</strong> — ${esc(p.body)} (${esc(p.status)})</li>`).join('')}</ul>
         <p>Contact: <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> · <a href="${esc(profile.linkedin)}">LinkedIn</a></p>
       </main>
     </noscript>`

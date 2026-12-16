@@ -1,8 +1,9 @@
+import {CaseStory} from './Practice'
 // Adapted from useLayouts Polaroid Stack (MIT); see THIRD_PARTY_NOTICES.md.
 import { useId, useState } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
 
-type Project = { title: string; org: string; body: string; stack: string[] }
+type Project = { title: string; org: string; body: string; decision: string; outcome: string; stack: string[] }
 
 export default function ProjectShowcase({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState(0)
@@ -24,7 +25,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
 
   return (
     <div className="project-showcase">
-      <p className="project-hint">Choose a project to explore</p>
+      <p className="project-hint">Choose a case study to see the decision and outcome.</p>
       <div className="project-deck" role="tablist" aria-label="Selected projects">
         {projects.map((item, index) => (
           <button type="button" role="tab" key={item.title} id={`${id}-project-${index}`}
@@ -46,7 +47,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
         <div key={project.title} className="project-detail-copy">
           <p className="org">{project.org}</p>
           <h3>{project.title}</h3>
-          <p className="project-description">{project.body}</p>
+          <CaseStory project={project}/>
           <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
       </div>

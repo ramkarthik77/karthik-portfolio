@@ -1,3 +1,4 @@
+import {CaseStory,Practice} from "../components/Practice";
 import { profile } from "../data/profile";
 import { useState } from "react";
 import { destinations } from "./config";
@@ -14,7 +15,7 @@ export default function DestinationContent({ index }: { index: number }) {
         <>
           <p className="panel-lead">
             Hi, I’m Karthik.
-            <br />I build platforms that move brands forward.
+            <br />{profile.tagline}
           </p>
           {profile.about.map((p) => (
             <p key={p}>{p}</p>
@@ -40,10 +41,10 @@ export default function DestinationContent({ index }: { index: number }) {
                 <h3>{job.company}</h3>
                 <strong>{job.role}</strong>
                 <p>{job.points[0]}</p>
-                <button type="button" className="chapter-toggle" aria-expanded={expanded === job.company} onClick={() => setExpanded(expanded === job.company ? null : job.company)}>
+                {job.points.length>1 && <button type="button" className="chapter-toggle" aria-expanded={expanded === job.company} onClick={() => setExpanded(expanded === job.company ? null : job.company)}>
                   {expanded === job.company ? "Hide highlights −" : "Explore chapter +"}
-                </button>
-                {expanded === job.company && <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+                </button>}
+                {expanded === job.company && <ul>{job.points.slice(1).map((point) => <li key={point}>{point}</li>)}</ul>}
               </div>
             </article>
           ))}
@@ -51,7 +52,7 @@ export default function DestinationContent({ index }: { index: number }) {
       )}
       {index === 2 && (
         <div className="cinematic-projects">
-          <p className="panel-lead">Ideas into products. Engineering into impact.</p>
+          <p className="panel-lead">Explore my prototypes, experiments and published work.</p>
           {profile.products.map((project, i) => (
             <article className="cinematic-project" key={project.title}>
               <div className="project-topline"><small>PROJECT {String(i + 1).padStart(2, "0")}</small><small>{project.type.toUpperCase()}</small></div>
@@ -66,7 +67,7 @@ export default function DestinationContent({ index }: { index: number }) {
           <h3>Selected enterprise work</h3>
           {profile.work.map((project) => (
             <article className="work-detail" key={project.title}>
-              <small>{project.org}</small><h3>{project.title}</h3><p>{project.body}</p>
+              <small>{project.org}</small><h3>{project.title}</h3><CaseStory project={project}/>
               <div className="project-tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </article>
           ))}
@@ -74,19 +75,8 @@ export default function DestinationContent({ index }: { index: number }) {
       )}
       {index === 3 && (
         <>
-          <p className="panel-lead">Engineering platforms, not just pages.</p>
-          <div className="architecture-map" aria-label="Platform architecture with connected capabilities">
-            <div className="architecture-center"><small>PLATFORM CORE</small><strong>AEM + CLOUD</strong></div>
-            <div className="architecture-spokes">
-              {["Digital experiences", "Content operations", "Cloud delivery", "Observability", "AI workflows", "Governance"].map((name, i) => (
-                <div className="architecture-node" key={name}><span className="node-light" /><small>0{i + 1}</small><strong>{name}</strong></div>
-              ))}
-            </div>
-          </div>
-          <h3>How I build</h3>
-          <div className="capability-grid">
-            {profile.whatIDo.map((item, i) => <article key={item.title}><small>CAPABILITY 0{i + 1}</small><h3>{item.title}</h3><p>{item.body}</p><div className="project-tags">{item.tags.map(t => <span key={t}>{t}</span>)}</div></article>)}
-          </div>
+          <Practice />
+          <h3>What I’m exploring next</h3><p>{profile.future}</p>
           <div className="profile-numbers">{profile.stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
           <h3>Education</h3>
           {profile.education.map((item) => <p key={item.degree}>{item.degree} · {item.place}</p>)}
@@ -95,12 +85,10 @@ export default function DestinationContent({ index }: { index: number }) {
       {index === 4 && (
         <>
           <p className="panel-lead">
-            Great ideas deserve
-            <br />a great starting grid.
+            Let’s talk platform strategy.
           </p>
           <p>
-            Let’s talk about content platforms, cloud architecture, and building
-            with AI.
+            If you’re planning a cloud migration or exploring AI-assisted engineering, I’d like to hear about the decision your team is facing.
           </p>
           <a className="panel-cta" href={`mailto:${profile.email}`}>
             Say hello ↗

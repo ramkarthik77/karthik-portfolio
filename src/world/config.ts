@@ -26,7 +26,7 @@ export const destinations = [
   {
     id: "lab",
     name: "Innovation lab",
-    label: "IDEAS INTO REALITY",
+    label: "PROTOTYPES AND CASE STUDIES",
     x: 25,
     z: -27,
     color: "#8acac0",
@@ -35,8 +35,8 @@ export const destinations = [
   },
   {
     id: "gallery",
-    name: "Milestone gallery",
-    label: "BUILT TO GO FURTHER",
+    name: "Architecture studio",
+    label: "PLATFORM LEADERSHIP",
     x: 43,
     z: 18,
     color: "#b8a3e2",

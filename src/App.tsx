@@ -413,16 +413,16 @@ export default function App() {
       )}
       {intro ? (
         <section className="welcome-card">
-          <p className="park-eyebrow">07 / AEM CLOUD ARCHITECT</p>
+          <p className="park-eyebrow">07 / ENTERPRISE DIGITAL PLATFORM ARCHITECT</p>
           <h1>
             KARTHIK
             <br />
             <span>GUDURI</span>
           </h1>
           <p>
-            I lead the AEM platform behind 100+ enterprise sites.
+            I lead the team behind 100+ AEM sites at AbbVie.
             <br />
-            16+ years in engineering, from Adobe to AbbVie.
+            16+ years in engineering across telecom, finance and healthcare.
           </p>
           <div className="welcome-actions">
             <button className="park-primary" onClick={() => start()}>
@@ -612,7 +612,7 @@ export default function App() {
         </>
       )}
       <footer className="park-footer">
-        <span>AEM CLOUD ARCHITECT / AI PRODUCT BUILDER</span>
+        <span>CLOUD ARCHITECTURE / AI ENGINEERING</span>
         <span>BUILT FOR THE JOURNEY.</span>
       </footer>
       <dialog

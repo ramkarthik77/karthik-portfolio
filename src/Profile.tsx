@@ -1,3 +1,4 @@
+import {Practice} from './components/Practice'
 import { lazy, Suspense, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -6,6 +7,7 @@ import { profile } from './data/profile'
 import ProjectShowcase from './components/ProjectShowcase'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+const launchYear = new Date().getFullYear()
 const Scene = lazy(() => import('./components/Scene'))
 
 export default function App({ disableScene = false }: { disableScene?: boolean }) {
@@ -36,7 +38,7 @@ export default function App({ disableScene = false }: { disableScene?: boolean }
     { scope: root },
   )
 
-  const year = new Date().getFullYear()
+  const year = launchYear
 
   return (
     <div ref={root}>
@@ -44,6 +46,7 @@ export default function App({ disableScene = false }: { disableScene?: boolean }
         <a href="#top" className="logo">KG<span>.</span></a>
         <div className="nav-links">
           <a href="#about">About</a>
+          <a href="#architecture">Architecture</a>
           <a href="#career">Career</a>
           <a href="#work">Work</a>
           <a href="#products">AI</a>
@@ -104,17 +107,9 @@ export default function App({ disableScene = false }: { disableScene?: boolean }
           </section>
         )}
 
-        <section className="section">
-          <p className="section-label reveal">02 — What I do</p>
-          <div className="cards">
-            {profile.whatIDo.map((c) => (
-              <article key={c.title} className="card reveal">
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
-                <div className="tags">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
-              </article>
-            ))}
-          </div>
+        <section id="architecture" className="section">
+          <p className="section-label reveal">02 — Architecture</p>
+          <Practice />
         </section>
 
         <section id="career" className="section">
@@ -134,18 +129,18 @@ export default function App({ disableScene = false }: { disableScene?: boolean }
         </section>
 
         <section id="work" className="section">
-          <p className="section-label reveal">04 — Selected work</p>
+          <p className="section-label reveal">04 — Case studies</p>
           <ProjectShowcase projects={profile.work} />
         </section>
 
         <section id="products" className="section">
-          <p className="section-label reveal">05 — Building with AI</p>
+          <p className="section-label reveal">05 — Innovation lab</p>
           <div className="cards">
             {profile.products.map((item) => (
               <article key={item.title} className="card reveal">
                 <p className="product-type">{item.type}</p>
                 <h3>{item.title}</h3>
-                <p>{item.body}</p>
+                <p>{item.body}</p><div className="lab-flow">{item.stages.join(" → ")}</div>
                 <div className="product-meta">
                   <span className="product-status">{item.status}</span>
                   {item.url && (
@@ -155,10 +150,11 @@ export default function App({ disableScene = false }: { disableScene?: boolean }
               </article>
             ))}
           </div>
+          <div className="next-study"><h3>What I’m exploring next</h3><p>{profile.future}</p></div>
         </section>
 
         <section className="section">
-          <p className="section-label reveal">06 — Stack</p>
+          <p className="section-label reveal">06 — Toolkit</p>
           <div className="marquee reveal" aria-label="Technologies">
             <div className="marquee-track">
               {[...profile.stack, ...profile.stack].map((t, i) => (
@@ -175,7 +171,7 @@ export default function App({ disableScene = false }: { disableScene?: boolean }
 
         <section id="contact" className="section contact">
           <p className="section-label reveal">07 — Contact</p>
-          <h2 className="reveal">Let’s build something that scales.</h2>
+          <h2 className="reveal">Let’s talk platform strategy.</h2>
           <a className="mail reveal" href={`mailto:${profile.email}`}>{profile.email}</a>
           <div className="socials reveal">
             {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}

@@ -220,7 +220,7 @@ function Building({ index, mood }: { index: number; mood: Mood }) {
             "KARTHIK’S GARAGE",
             "CAREER PADDOCK",
             "INNOVATION LAB",
-            "MILESTONE GALLERY",
+            "ARCHITECTURE STUDIO",
             "THE CLUBHOUSE",
           ][index]
         }
