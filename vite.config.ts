@@ -14,21 +14,21 @@ const esc = (value: string) =>
 function seo(): Plugin {
   const url = profile.siteUrl.replace(/\/$/, '')
   const title = `${profile.name} — ${profile.role}`
-  const description = `${profile.name} — ${profile.role} with ${profile.stats[0].value} years building enterprise content platforms at Adobe, T-Mobile, T. Rowe Price and AbbVie.`
+  const description = `${profile.name} — ${profile.role} with ${profile.stats[0].value} years of experience in architecture, engineering leadership, cloud modernization and intelligent automation.`
   const image = `${url}/og-image.jpg`
   const current = profile.career[0]
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: profile.name,
-    alternateName: profile.fullName,
     jobTitle: current.role,
     url,
     image,
     worksFor: { '@type': 'Organization', name: current.company },
     address: { '@type': 'PostalAddress', addressCountry: 'US' },
     sameAs: [profile.linkedin, profile.github].filter(Boolean),
-    knowsAbout: profile.stack,
+    knowsAbout: profile.technologyGroups.filter(group => group.title !== 'Research & learning').flatMap(group => group.tags),
+    alumniOf: profile.education.map(e => ({ '@type': 'EducationalOrganization', name: e.place })),
   }
   const head = [
     `<meta name="description" content="${esc(description)}" />`,
@@ -52,16 +52,36 @@ function seo(): Plugin {
       <main style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif">
         <h1>${esc(profile.name)} — ${esc(profile.role)}</h1>
         <p>${esc(profile.tagline)}</p>
+        <h2>${esc(profile.aboutHeading)}</h2>
         ${profile.about.map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
-        <h2>Architecture and leadership</h2>
-        <ul>${[...profile.whatIDo, ...profile.leadership].map((entry) => `<li><strong>${esc(entry.title)}</strong> — ${esc(entry.body)}</li>`).join('')}</ul>
-        <h2>Career</h2>
-        <ul>${profile.career.map((job) => `<li><strong>${esc(job.company)}</strong> — ${esc(job.role)} (${esc(job.period)})</li>`).join('')}</ul>
-        <h2>Selected work</h2>
-        <ul>${profile.work.map((w) => `<li><strong>${esc(w.title)}</strong> (${esc(w.org)}): ${esc(w.body)} ${esc(w.decision)} ${esc(w.outcome)}</li>`).join('')}</ul>
-        <h2>Building with AI</h2>
-        <ul>${profile.products.map((p) => `<li><strong>${esc(p.title)}</strong> — ${esc(p.body)} (${esc(p.status)})</li>`).join('')}</ul>
-        <p>Contact: <a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> · <a href="${esc(profile.linkedin)}">LinkedIn</a></p>
+        <h2>Career journey</h2>
+        ${profile.career.map(job => `<h3>${esc(job.company)} — ${esc(job.role)} (${esc(job.period)})</h3><p>${esc(job.chapter)}</p><ul>${job.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul>`).join('')}
+        <h3>T-Mobile engineering domains</h3>
+        ${profile.telecomDomains.map(domain => `<h4>${esc(domain.name)}</h4><ul>${domain.platforms.map(p => `<li>${p.url ? `<a href="${esc(p.url)}">${esc(p.name)}</a>` : esc(p.name)} — ${esc(p.description)}</li>`).join('')}</ul>`).join('')}
+        <h2>Architecture and technical expertise</h2>
+        <ul>${profile.whatIDo.map(entry => `<li><strong>${esc(entry.title)}</strong> — ${esc(entry.body)}</li>`).join('')}</ul>
+        <ul>${profile.technologyGroups.map(group => `<li>${esc(group.title)}: ${esc(group.tags.join(', '))}</li>`).join('')}</ul>
+        <h2>Engineering leadership</h2>
+        <p>${esc(profile.leadershipIntro)}</p>
+        <ul>${profile.leadership.map(entry => `<li><strong>${esc(entry.title)}</strong> — ${esc(entry.body)}</li>`).join('')}</ul>
+        <ol>${profile.leadershipFramework.map(step => `<li>${esc(step.title)}: ${esc(step.body)}</li>`).join('')}</ol>
+        <p>${esc(profile.leadershipStatement)}</p>
+        <h2>Innovation and research</h2>
+        <ul>${profile.products.map(p => `<li><strong>${p.url ? `<a href="${esc(p.url)}">${esc(p.title)}</a>` : esc(p.title)}</strong> — ${esc(p.body)} (${esc(p.status)})</li>`).join('')}</ul>
+        <h2>Enterprise case studies</h2>
+        <ul>${profile.work.map(w => `<li><strong>${esc(w.title)}</strong> (${esc(w.org)}): ${esc(w.body)} ${esc(w.decision)} ${esc(w.outcome)}${w.url ? ` <a href="${esc(w.url)}">Public platform</a>` : ''}</li>`).join('')}</ul>
+        <h2>${esc(profile.futureHeading)}</h2>
+        <p>${esc(profile.future)}</p><p>${esc(profile.visionStatement)}</p>
+        <ul>${profile.researchAreas.map(area => `<li>${esc(area.title)} — ${esc(area.status)}</li>`).join('')}</ul>
+        <ol>${profile.roadmap.map(step => `<li>${esc(step.title)}: ${esc(step.body)}</li>`).join('')}</ol>
+        <p>${esc(profile.personalStatement)}</p>
+        <h2>Education</h2>
+        <ul>${profile.education.map(e => `<li>${esc(e.degree)} — ${esc(e.place)}, ${esc(e.country)}</li>`).join('')}</ul>
+        <p>Continuous learning: ${esc(profile.learning.join(', '))}</p>
+        <h2>${esc(profile.contactHeading)}</h2>
+        <p>${esc(profile.contact)}</p>
+        <p><a href="${esc(profile.linkedin)}">LinkedIn</a> · <a href="${esc(profile.github)}">GitHub</a></p>
+        <p>${esc(profile.resumeNote)}</p>
       </main>
     </noscript>`
   return {

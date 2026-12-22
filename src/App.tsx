@@ -17,10 +17,12 @@ import ParkMap from "./world/ParkMap";
 import { glows, loadGarage, paints, saveGarage } from "./world/garage";
 import type { Garage, Glow, Paint } from "./world/garage";
 import DestinationContent from "./world/DestinationContent";
+import { profile } from "./data/profile";
 import "./motorsport.css";
 import "./experience-enhancements.css";
 import "./storytelling.css";
 import "./gold.css";
+import "./professional.css";
 const Profile = lazy(() => import("./Profile"));
 const Circuit = lazy(() => import("./components/Circuit"));
 class SceneBoundary extends Component<
@@ -244,11 +246,8 @@ export default function App() {
   if (classic)
     return (
       <>
-        <button className="back-to-track" onClick={() => setClassic(false)}>
-          ← Back to Motor Park
-        </button>
         <Suspense fallback={<p>Loading profile…</p>}>
-          <Profile disableScene />
+          <Profile onBack={() => setClassic(false)} />
         </Suspense>
       </>
     );
@@ -413,17 +412,16 @@ export default function App() {
       )}
       {intro ? (
         <section className="welcome-card">
-          <p className="park-eyebrow">07 / ENTERPRISE DIGITAL PLATFORM ARCHITECT</p>
+          <p className="park-eyebrow">07 / {profile.role}</p>
           <h1>
             KARTHIK
             <br />
             <span>GUDURI</span>
           </h1>
-          <p>
-            I lead the team behind 100+ AEM sites at AbbVie.
-            <br />
-            16+ years in engineering across telecom, finance and healthcare.
-          </p>
+          <p>{profile.tagline}</p>
+          <div className="welcome-stats" aria-label="Professional highlights">
+            {profile.stats.map(stat => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+          </div>
           <div className="welcome-actions">
             <button className="park-primary" onClick={() => start()}>
               Let’s drive <span>↗</span>
@@ -612,7 +610,7 @@ export default function App() {
         </>
       )}
       <footer className="park-footer">
-        <span>CLOUD ARCHITECTURE / AI ENGINEERING</span>
+        <span>ARCHITECTURE / ENGINEERING / INNOVATION</span>
         <span>BUILT FOR THE JOURNEY.</span>
       </footer>
       <dialog

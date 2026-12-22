@@ -1,0 +1,157 @@
+/* Quiet editorial presentation. The cinematic artwork and race styling stay on the Motor Park home. */
+.professional-page {
+  --surface: #141210;
+  --border: #35302a;
+  --ink: #f4eee4;
+  --subtle: #c2b9ab;
+  color: var(--ink);
+  background: #0c0b0a;
+  min-height: 100vh;
+}
+.professional-page main { max-width: 1160px; margin: auto; padding: 0 clamp(18px, 5vw, 64px); }
+.profile-nav { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 28px; padding: 15px max(4vw, calc((100vw - 1250px)/2)); background: #0c0b0af5; border-bottom: 1px solid #35302a; }
+.profile-wordmark { font-weight: 800; font-size: 1.3rem; white-space: nowrap; }
+.profile-wordmark span { color: #f7ba61; }
+.profile-nav nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .83rem; color: #d0c6b9; }
+.profile-nav nav a { min-height: 32px; display: inline-flex; align-items: center; white-space: nowrap; }
+.profile-nav a:hover, .professional-page a:hover { color: #ffce86; }
+.profile-skip { position: absolute; top: -100px; left: 12px; background: #f7ba61; color: #141210; padding: 10px; z-index: 30; }
+.profile-skip:focus { top: 12px; }
+.profile-header { min-height: 470px; padding: clamp(55px, 9vw, 112px) 0 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 350px); align-items: center; gap: clamp(22px,5vw,70px); }
+.profile-header h1 { font-size: clamp(3rem, 6.5vw, 6rem); line-height: 1.05; font-weight: 700; letter-spacing: -.055em; text-transform: none; font-style: normal; }
+.profile-role { color: #f7ba61; font-size: clamp(.93rem, 1.7vw, 1.13rem); font-weight: 600; max-width: 38ch; margin-bottom: 16px; }
+.profile-tagline { max-width: 50ch; color: #d0c6b9; font-size: clamp(1rem, 2vw, 1.25rem); margin-top: 22px; }
+.profile-header .professional-stats { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; }
+.professional-section { padding: clamp(45px,7vw,86px) 0; border-top: 1px solid #35302a; scroll-margin-top: 95px; }
+.professional-section > h2 { color: #f7ba61; font-size: clamp(1.85rem,3.2vw,2.75rem); font-style: normal; font-weight: 650; letter-spacing: -.04em; line-height: 1.16; margin-bottom: 30px; }
+.professional-section h3, .destination-profile h3 { font-size: clamp(1.2rem,2vw,1.65rem); line-height: 1.3; margin: 0 0 12px; }
+.professional-heading { margin-bottom: 20px !important; }
+.about-copy { max-width: 76ch; }
+.about-copy p, .leadership-content > p, .future-content > p, .contact-content > p { color: #d0c6b9; margin-bottom: 16px; line-height: 1.75; }
+.professional-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 25px 0; }
+.professional-stats > div { border: 1px solid #40372c; padding: clamp(13px,2vw,25px); display: flex; flex-direction: column-reverse; justify-content: flex-end; border-radius: 5px; background: #171410; }
+.professional-stats dt { font-size: .82rem; line-height: 1.35; color: #d0c6b9; }
+.professional-stats dd { font-size: clamp(1.6rem,3.8vw,3rem); font-weight: 700; line-height: 1.15; margin-bottom: 6px; color: #f7ba61; }
+.professional-timeline { list-style: none; padding: 8px 0 0 0; }
+.professional-timeline > li { position: relative; display: grid; grid-template-columns: minmax(130px, 185px) 1fr; gap: 24px; border-left: 1px solid #7b5f39; padding: 0 0 35px 25px; }
+.professional-timeline > li::before { content: ""; position: absolute; width: 9px; height: 9px; background: #f7ba61; border: 2px solid #0c0b0a; border-radius: 50%; left: -5px; top: 7px; }
+.professional-timeline > li:last-child { padding-bottom: 0; }
+.career-period, .career-chapter { color: #f7ba61; font-size: .86rem; margin-bottom: 8px; }
+.professional-timeline article { min-width: 0; }
+.professional-timeline article > p:not(.career-chapter) { margin-bottom: 12px; color: #d0c6b9; }
+.career-details { margin-top: 14px; }
+.career-details summary, .innovation-card summary, .leadership-grid summary { cursor: pointer; color: #f7ba61; font-weight: 600; padding: 10px 0; }
+.career-details ul { padding-left: 20px; margin: 10px 0; }
+.career-details li { margin-bottom: 8px; }
+.telecom-map { padding: 18px; border: 1px solid #51452f; background: #100e0b; margin: 18px 0; }
+.telecom-map h4 { font-size: 1rem; margin-bottom: 14px; }
+.telecom-root { text-align: center; margin: 0 auto 18px; padding: 10px; width: fit-content; border: 1px solid #b58a4e; color: #fbd18d; font-weight: 600; }
+.telecom-domains { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.telecom-domain { border-top: 2px solid #9c753d; padding: 12px 10px; background: #1c1711; min-width: 0; }
+.telecom-domain h5 { font-size: 1rem; color: #f7ba61; margin-bottom: 10px; }
+.telecom-platform + .telecom-platform { border-top: 1px solid #43372a; margin-top: 16px; padding-top: 12px; }
+.telecom-platform strong { font-size: .9rem; display: block; }
+.telecom-platform p { font-size: .83rem; margin: 7px 0 0; line-height: 1.55; color: #d0c6b9; }
+.telecom-platform a, .public-platform-link, .innovation-card > a { color: #f7ba61; text-decoration: underline; text-underline-offset: 4px; }
+.concept-note { color: #bcb0a0; font-size: .8rem; margin: 12px 0 0; }
+.practice .practice-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.practice .practice-grid button { min-height: 56px; border-radius: 4px; line-height: 1.3; }
+.practice-focus { border-radius: 0 5px 5px 0; }
+.expertise-grid, .leadership-grid, .innovation-grid, .research-grid, .education-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 20px; }
+.expertise-item, .leadership-grid details, .innovation-card, .research-grid article, .education-grid article { background: #171410; border: 1px solid #433a2e; padding: clamp(14px,2.5vw,23px); border-radius: 5px; min-width: 0; }
+.expertise-item h4, .research-grid h4 { margin-bottom: 10px; color: #f1e8d8; font-size: 1rem; }
+.professional-page .tags, .destination-profile .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
+.professional-page .tags span, .destination-profile .tags span { border: 1px solid #584935; background: #100e0b; color: #ded1be; padding: 4px 9px; border-radius: 3px; font-size: .77rem; overflow-wrap: anywhere; }
+.leadership-grid details { padding-top: 8px; }
+.leadership-grid details p { color: #d0c6b9; margin: 8px 0; }
+.leadership-grid + h3 { margin-top: 32px; }
+.framework-steps, .case-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.framework-steps button, .case-filters button { padding: 11px 15px; color: #e9ddcc; border: 1px solid #675237; background: #191510; border-radius: 4px; font: inherit; cursor: pointer; }
+.framework-steps button[aria-pressed="true"], .case-filters button[aria-pressed="true"] { color: #140f09; background: #f7ba61; border-color: #f7ba61; font-weight: 700; }
+.framework-detail { padding: 18px; background: #171410; border-left: 2px solid #f7ba61; margin: 15px 0; }
+.professional-quote { border-left: 2px solid #f7ba61; margin: 28px 0; padding: 6px 0 6px 20px; font-size: clamp(1.05rem,2vw,1.35rem); color: #f8d59d; font-weight: 500; line-height: 1.55; }
+.innovation-meta { display: flex; gap: 10px; justify-content: space-between; color: #d6b47e; font-size: .77rem; margin-bottom: 16px; line-height: 1.35; flex-wrap: wrap; }
+.innovation-card p { color: #d0c6b9; font-size: .95rem; margin-bottom: 12px; }
+.innovation-card > a { display: inline-block; margin-top: 12px; }
+.innovation-card details { margin-top: 8px; border-top: 1px solid #433a2e; }
+.mini-flow { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 5px 0 12px; }
+.mini-flow li { font-size: .8rem; padding: 6px 9px; border: 1px solid #6d5635; background: #100e0b; }
+.mini-flow li:not(:last-child)::after { content: " →"; color: #f7ba61; }
+.case-count { color: #c2b9ab; margin: 12px 0; font-size: .85rem; }
+.case-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.case-list button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit; padding: 14px; min-width: 0; background: #171410; border: 1px solid #55442e; color: #f4eee4; border-radius: 4px; cursor: pointer; }
+.case-list button span { font-size: .75rem; color: #d6b47e; margin-bottom: 4px; }
+.case-list button strong { font-size: .94rem; line-height: 1.4; overflow-wrap: anywhere; }
+.case-list button[aria-selected="true"] { border-color: #f7ba61; background: #312417; }
+.case-panel { padding: clamp(18px,4vw,32px); border: 1px solid #665033; border-top: 2px solid #f7ba61; background: #171410; margin-top: 16px; border-radius: 4px; }
+.case-panel .case-org { color: #f7ba61; font-size: .83rem; margin-bottom: 7px; }
+.public-platform-link { display: inline-block; margin-top: 18px; }
+.research-grid { margin-bottom: 30px; }
+.research-grid article p { font-size: .85rem; color: #d0c6b9; }
+.vision-roadmap { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 0; list-style: none; margin-top: 18px; }
+.vision-roadmap li { border-top: 2px solid #f7ba61; padding: 16px 12px; background: #171410; display: flex; flex-direction: column; gap: 8px; }
+.vision-roadmap strong { color: #f7ba61; }
+.vision-roadmap span { font-size: .9rem; line-height: 1.4; }
+.education-grid { margin-bottom: 30px; }
+.education-grid p { color: #ded1be; margin-bottom: 8px; }
+.education-grid small { color: #c2b9ab; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.contact-actions .btn { display: inline-block; border-radius: 4px; background: #1b1711; color: #f4eee4; border: 1px solid #675237; font-weight: 600; }
+.contact-actions .btn.primary { background: #f7ba61; color: #161009; }
+.profile-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; border-top: 1px solid #35302a; color: #c2b9ab; padding: 28px max(5vw, calc((100vw - 1030px)/2)) 95px; font-size: .85rem; }
+.professional-page :is(a,button,summary,[tabindex]):focus-visible, .destination-profile :is(a,button,summary,[tabindex]):focus-visible { outline: 2px solid #fff0cd; outline-offset: 4px; }
+.destination-profile .professional-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.destination-profile .professional-timeline > li { grid-template-columns: 1fr; gap: 4px; }
+.destination-profile .telecom-domains, .destination-profile .innovation-grid, .destination-profile .education-grid { grid-template-columns: 1fr; }
+.destination-profile .practice .practice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.destination-profile .vision-roadmap { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.destination-profile .destination-subheading { font-size: clamp(1.4rem,3vw,2.1rem); margin: 40px 0 20px; }
+.destination-profile .case-panel .tags span { font-size: .75rem; }
+.destination-profile .leadership-content > h3, .destination-profile .future-content > h3 { margin-top: 18px; }
+.welcome-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); max-width: 470px; gap: 8px; margin-top: 17px; }
+.welcome-stats > div { border-top: 1px solid #b58a4e80; display: flex; flex-direction: column; padding-top: 5px; min-width: 0; }
+.welcome-stats strong { color: #ffe0a8; font-size: clamp(1.15rem,2.4vw,1.65rem); line-height: 1.2; }
+.welcome-stats span { color: #e4d6c2; font-size: .68rem; line-height: 1.25; text-shadow: 0 1px 4px black; }
+@media(max-width: 850px) {
+  .profile-header { grid-template-columns: 1fr; min-height: 0; padding: 45px 0; }
+  .profile-header .professional-stats { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .profile-nav { align-items: flex-start; gap: 12px; }
+  .profile-nav nav { gap: 3px 13px; }
+  .professional-section { scroll-margin-top: 125px; }
+  .welcome-stats { gap: 6px; margin-top: 9px; }
+}
+@media(max-width: 600px) {
+  .profile-nav { padding: 9px 14px; }
+  .profile-nav nav { flex-wrap: nowrap; overflow: auto; scrollbar-width: thin; }
+  .profile-header .professional-stats, .professional-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .professional-section { scroll-margin-top: 58px; }
+  .professional-timeline > li { grid-template-columns: 1fr; gap: 4px; padding-left: 16px; }
+  .telecom-domains, .expertise-grid, .leadership-grid, .innovation-grid, .education-grid { grid-template-columns: 1fr; }
+  .practice .practice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .vision-roadmap { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .case-list { grid-template-columns: 1fr; }
+  .destination-profile .case-list { grid-template-columns: 1fr; }
+  .destination-profile .research-grid, .destination-profile .expertise-grid { grid-template-columns: 1fr; }
+  .welcome-stats span { font-size: .63rem; }
+}
+@media(max-height: 580px) and (orientation:landscape) { .welcome-stats { display: none; } }
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .professional-page *, .destination-profile * { animation: none !important; transition: none !important; }
+}
+/* Keep navigation in its own row rather than covering content on small screens. */
+.profile-brand-row { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.profile-nav .back-to-track { position: static; padding: 9px 12px; border-radius: 4px; white-space: nowrap; font-size: .78rem; }
+.professional-page .profile-nav { gap: 20px; }
+.professional-page :is(button, summary, a, [tabindex]) { scroll-margin-top: 115px; }
+@media(min-width: 950px) {
+  .professional-page .practice .practice-grid { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .professional-page .practice .practice-grid button { min-height: 72px; }
+}
+@media(max-width: 850px) {
+  .professional-page .profile-nav { flex-direction: column; gap: 6px; padding: 8px 18px; }
+  .profile-brand-row { justify-content: space-between; width: 100%; }
+  .profile-nav nav { flex-wrap: nowrap; overflow: auto; width: 100%; }
+  .professional-section { scroll-margin-top: 100px; }
+  .professional-page .case-list { max-height: 230px; overflow-y: auto; padding: 4px; scrollbar-color: #876b42 #15120e; }
+}

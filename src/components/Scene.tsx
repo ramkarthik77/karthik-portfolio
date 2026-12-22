@@ -4,7 +4,7 @@ import { Float, MeshDistortMaterial, useGLTF, Center } from '@react-three/drei'
 import * as THREE from 'three'
 import { profile } from '../data/profile'
 
-/** 100+ "sites" orbiting the platform core, on three tilted rings. */
+/** Conceptual nodes orbiting the abstract platform core on three tilted rings. */
 function SiteNodes({ count = 108 }: { count?: number }) {
   const group = useRef<THREE.Group>(null)
   const positions = useMemo(() => {

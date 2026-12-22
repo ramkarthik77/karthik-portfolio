@@ -1,191 +1,55 @@
-import {Practice} from './components/Practice'
-import { lazy, Suspense, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
 import { profile } from './data/profile'
+import { Leadership, Practice } from './components/Practice'
+import { About, Career, Contact, Education, FutureVision, Innovation, Stats } from './components/PortfolioSections'
 import ProjectShowcase from './components/ProjectShowcase'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
 const launchYear = new Date().getFullYear()
-const Scene = lazy(() => import('./components/Scene'))
+const sections = [
+  ['about', 'About'],
+  ['career', 'Career'],
+  ['architecture', 'Architecture'],
+  ['leadership', 'Leadership'],
+  ['products', 'Innovation'],
+  ['work', 'Case studies'],
+  ['future', 'Future vision'],
+  ['education', 'Education'],
+  ['contact', 'Contact'],
+] as const
 
-export default function App({ disableScene = false }: { disableScene?: boolean }) {
-  const root = useRef<HTMLDivElement>(null)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-line', { y: 40, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out' })
-        gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
-          gsap.from(el, {
-            y: 50,
-            opacity: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 85%' },
-          })
-        })
-        gsap.to('.hero-canvas', {
-          yPercent: 25,
-          opacity: 0.25,
-          ease: 'none',
-          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
-        })
-      })
-    },
-    { scope: root },
-  )
-
-  const year = launchYear
-
+export default function Profile({ onBack }: { onBack: () => void }) {
   return (
-    <div ref={root}>
-      <nav className="nav">
-        <a href="#top" className="logo">KG<span>.</span></a>
-        <div className="nav-links">
-          <a href="#about">About</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#career">Career</a>
-          <a href="#work">Work</a>
-          <a href="#products">AI</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-
-      <header className="hero" id="top">
-        <div className="hero-canvas" aria-hidden="true">
-          <Suspense fallback={null}>
-            {!disableScene && <Scene />}
-          </Suspense>
-        </div>
-        <div className="hero-copy">
-          <p className="eyebrow hero-line">{profile.role}</p>
-          <h1 className="hero-line">{profile.name}</h1>
-          <p className="lede hero-line">{profile.tagline}</p>
-          <div className="cta hero-line">
-            <a className="btn primary" href="#work">See my work</a>
-            <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
-          </div>
-        </div>
-        <div className="scroll-cue" aria-hidden="true">scroll</div>
+    <div className="professional-page">
+      <a className="profile-skip" href="#about">Skip to profile content</a>
+      <header className="profile-nav">
+        <div className="profile-brand-row"><a href="#top" className="profile-wordmark">KG<span>07</span></a><button className="back-to-track" onClick={onBack}>← Motor Park</button></div>
+        <nav aria-label="Portfolio sections">
+          {sections.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
+        </nav>
       </header>
-
-      <main>
-        <section id="about" className="section">
-          <p className="section-label reveal">01 — About</p>
-          <div className="about-grid">
-            <div className="reveal">
-              {profile.about.map((p, i) => (
-                <p key={i} className="body-lg">{p}</p>
-              ))}
-            </div>
-            <ul className="stats reveal">
-              {profile.stats.map((s) => (
-                <li key={s.label}>
-                  <strong>{s.value}</strong>
-                  <span>{s.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {profile.introVideo && (
-          <section className="section intro-video">
-            <p className="section-label reveal">Meet Karthik</p>
-            <div className="video-frame reveal">
-              <video
-                src={profile.introVideo}
-                poster={profile.introPoster ?? undefined}
-                controls
-                playsInline
-                preload="metadata"
-              />
-            </div>
-          </section>
-        )}
-
-        <section id="architecture" className="section">
-          <p className="section-label reveal">02 — Architecture</p>
-          <Practice />
-        </section>
-
-        <section id="career" className="section">
-          <p className="section-label reveal">03 — Career</p>
-          <ol className="timeline">
-            {profile.career.map((job) => (
-              <li key={job.company + job.period} className="reveal">
-                <div className="when">{job.period}</div>
-                <div>
-                  <h3>{job.company}</h3>
-                  <p className="job-role">{job.role}</p>
-                  <ul>{job.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="work" className="section">
-          <p className="section-label reveal">04 — Case studies</p>
-          <ProjectShowcase projects={profile.work} />
-        </section>
-
-        <section id="products" className="section">
-          <p className="section-label reveal">05 — Innovation lab</p>
-          <div className="cards">
-            {profile.products.map((item) => (
-              <article key={item.title} className="card reveal">
-                <p className="product-type">{item.type}</p>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p><div className="lab-flow">{item.stages.join(" → ")}</div>
-                <div className="product-meta">
-                  <span className="product-status">{item.status}</span>
-                  {item.url && (
-                    <a href={item.url} target="_blank" rel="noopener noreferrer">Visit project ↗</a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="next-study"><h3>What I’m exploring next</h3><p>{profile.future}</p></div>
-        </section>
-
-        <section className="section">
-          <p className="section-label reveal">06 — Toolkit</p>
-          <div className="marquee reveal" aria-label="Technologies">
-            <div className="marquee-track">
-              {[...profile.stack, ...profile.stack].map((t, i) => (
-                <span key={i} aria-hidden={i >= profile.stack.length}>{t}</span>
-              ))}
+      <main id="top">
+        <header className="profile-header">
+          <div>
+            <p className="profile-role">{profile.role}</p>
+            <h1>{profile.name}</h1>
+            <p className="profile-tagline">{profile.tagline}</p>
+            <div className="contact-actions">
+              <a className="btn primary" href="#work">Explore case studies</a>
+              <a className="btn" href="#contact">Get in touch</a>
             </div>
           </div>
-          <div className="edu reveal">
-            {profile.education.map((e) => (
-              <div key={e.degree}><strong>{e.degree}</strong> · {e.place}</div>
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="section contact">
-          <p className="section-label reveal">07 — Contact</p>
-          <h2 className="reveal">Let’s talk platform strategy.</h2>
-          <a className="mail reveal" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <div className="socials reveal">
-            {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
-            {profile.github && <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
-            {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé ↗</a>}
-          </div>
-        </section>
+          <Stats />
+        </header>
+        <section id="about" className="professional-section"><h2>About me</h2><About showStats={false} /></section>
+        <section id="career" className="professional-section"><h2>Career journey</h2><Career /></section>
+        <section id="architecture" className="professional-section"><h2>Architecture & technical expertise</h2><Practice /></section>
+        <section id="leadership" className="professional-section"><h2>Engineering leadership</h2><Leadership /></section>
+        <section id="products" className="professional-section"><h2>Innovation & research lab</h2><Innovation /></section>
+        <section id="work" className="professional-section"><h2>Enterprise case studies</h2><ProjectShowcase projects={profile.work} /></section>
+        <section id="future" className="professional-section"><h2>Future vision</h2><FutureVision /></section>
+        <section id="education" className="professional-section"><h2>Education</h2><Education /></section>
+        <section id="contact" className="professional-section"><h2>Contact</h2><Contact /></section>
       </main>
-
-      <footer className="footer">
-        <span>© {year} {profile.fullName}</span>
-        <span>{profile.location}</span>
-      </footer>
+      <footer className="profile-footer"><span>© {launchYear} {profile.name}</span><span>{profile.location}</span></footer>
     </div>
   )
 }
-

@@ -14,10 +14,10 @@ npm run build      # outputs to dist/
 Everything on the page comes from **`src/data/profile.ts`** — bio, stats, career, projects, stack, links.
 
 - **GitHub link:** set `github`
-- **Résumé:** put `resume.pdf` in `public/` and set `resumeUrl: '/resume.pdf'`
-- **3D avatar:** put a `.glb` (under ~5 MB) at `public/models/avatar.glb` and set `avatarUrl: '/models/avatar.glb'`. Leave it `null` to keep the abstract "platform core" (a core with 100+ orbiting site nodes).
+- **Résumé:** available upon request via LinkedIn. Do not publish a private email address or résumé.
+- **3D avatar:** put a `.glb` (under ~5 MB) at `public/models/avatar.glb` and set `avatarUrl: '/models/avatar.glb'`. Leave it `null` to keep the abstract "platform core" (a conceptual abstract core).
 
-- **AI products:** edit `products` — they appear in the Innovation lab and the Quick profile
+- **Innovation and research:** edit `products` — they appear in the Innovation lab and the Quick profile
 - **Site address:** set `siteUrl` if you move to a custom domain; canonical links, social previews, `robots.txt` and `sitemap.xml` are generated from it at build time
 - **Social preview image:** `public/og-image.jpg` (1200×630)
 

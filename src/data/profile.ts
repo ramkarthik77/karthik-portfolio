@@ -1,283 +1,181 @@
-// ─────────────────────────────────────────────────────────────
-//  All site content lives here. Edit this file to update the site.
-// ─────────────────────────────────────────────────────────────
-
+// Public portfolio content. Keep employer-specific implementation details out of this model.
 export const profile = {
   name: "Karthik Guduri",
-  fullName: "Phaniram Karthik Guduri",
-  role: "Enterprise Digital Platform Architect",
-  tagline:
-    "I lead the team behind 100+ AEM sites at Allergan Aesthetics. My work spans cloud migration, platform reliability and AI tools for engineers.",
-  location: "United States · Remote",
-  // Public address of the site. Used for canonical links, social previews and the sitemap.
-  // Change this if you move to a custom domain.
+  role: "Enterprise Platform Architect | Engineering & Innovation",
+  tagline: "Building resilient digital platforms through architecture, engineering leadership, cloud modernization and intelligent automation.",
+  location: "United States",
   siteUrl: "https://karthik-guduri-portfolio.pages.dev",
-  email: "guduriphaniram1988@gmail.com",
   linkedin: "https://www.linkedin.com/in/karthik-g-a78406120",
   github: "https://github.com/ramkarthik77",
-  resumeUrl: "", // drop resume.pdf into /public and set '/resume.pdf'
-
-  // Put your own avatar at public/models/avatar.glb and set this to '/models/avatar.glb'.
-  // Leave null to show the abstract 3D platform core instead.
   avatarUrl: null as string | null,
-
-  // Talking-avatar intro video. Put intro.mp4 (and optional intro-poster.jpg) in /public,
-  // then set introVideo: '/intro.mp4'. Section stays hidden while this is null.
   introVideo: null as string | null,
   introPoster: null as string | null,
-
+  aboutHeading: "Engineering today. Architecting tomorrow.",
   about: [
-    "I’m an enterprise digital platform architect with 16+ years of experience, from Java development and Adobe customer escalations to full-stack delivery and platform leadership. At Allergan Aesthetics, I lead engineering for a shared AEM estate serving 100+ sites. My focus is on cloud transformation, reliable delivery, security and the engineering practices that help teams operate a platform at scale.",
-    "At Adobe, I worked with customers when their AEM deployments went wrong. Those escalations still guide my work at AbbVie. When a release changes behavior across dozens of sites, how quickly can we tell what changed and who needs to act?",
-    "That question shapes how I design platforms. I put common release checks in the pipeline, give market teams control over local content and make production behavior visible to engineers. I stay hands-on with the code and the operating decisions that follow a release.",
+    "I am an Enterprise Platform Architect with over 16 years of experience across software engineering, enterprise architecture, cloud transformation and technology innovation.",
+    "My journey from hands-on software development to enterprise platform leadership has shaped how I approach complex technology challenges. Having worked across healthcare, telecommunications, financial services and enterprise software, I bring a multidisciplinary perspective to building scalable, secure and resilient digital ecosystems.",
+    "I believe great architecture goes beyond technology. It connects business strategy, engineering excellence, operational reliability and long-term sustainability. My approach combines strategic thinking with hands-on engineering, enabling teams to simplify complexity and deliver meaningful outcomes.",
+    "I am particularly passionate about artificial intelligence, agentic systems, intelligent automation and emerging technologies. I actively explore how these capabilities can transform the way organizations design, build, secure and operate enterprise platforms.",
+    "For me, innovation is not simply adopting the next technology. It is challenging conventional approaches, solving meaningful problems and building solutions that create lasting value.",
   ],
   stats: [
-    { value: "16+", label: "years in enterprise software engineering" },
-    { value: "100+", label: "sites on the AEM platform my team leads" },
-    {
-      value: "3",
-      label: "industries across healthcare, financial services and telecom",
-    },
+    { value: "16+", label: "Years of experience" },
+    { value: "5", label: "Organizations" },
+    { value: "8", label: "Enterprise case studies" },
+    { value: "7", label: "Innovation initiatives" },
   ],
-  leadership: [
-    {
-      title: "Set the boundaries of a shared platform",
-      body: "A US content change should reach Canada only where the markets intend to share it. I work with teams to decide which content inherits centrally, where local editors take ownership and how translations return for review.",
-    },
-    {
-      title: "Make release decisions repeatable",
-      body: "I use pipeline checks to give every team the same starting point. For a migration wave, I look for evidence that content renders correctly, routing works and the team has a way to recover before moving traffic.",
-    },
-    {
-      title: "Keep people accountable for AI decisions",
-      body: "I use AI to draft changes, summarize evidence and surface review questions. Engineers own the scope, examine the diff and decide whether the evidence supports a release.",
-    },
+  careerStats: [
+    { value: "3", label: "Major industries" },
+    { value: "10+", label: "Years in AEM" },
   ],
-  whatIDo: [
-    {
-      title: "Platform architecture",
-      body: "I design the relationship between reusable page templates, structured content and local market sites. A shared component should have a clear owner and a predictable upgrade path.",
-      tags: ["AEM", "MSM", "Content Fragments"],
-    },
-    {
-      title: "Cloud transformation",
-      body: "I split migrations into waves and separate platform changes from site-specific work. Each wave tests whether configuration, deployment and publishing behave as expected.",
-      tags: ["AEM Cloud Service", "OSGi", "Cloud Manager"],
-    },
-    {
-      title: "Content delivery",
-      body: "I choose between authored pages, APIs and media delivery based on who consumes the content. I define where caching belongs and which changes should invalidate a response.",
-      tags: ["Dispatcher", "CDN", "Dynamic Media"],
-    },
-    {
-      title: "Reliability and recovery",
-      body: "I connect traffic trends to application errors so engineers can follow an incident from the first symptom to the affected layer. Recovery plans need a named owner and a way to verify that service is back.",
-      tags: ["New Relic", "Splunk", "ELK"],
-    },
-    {
-      title: "Security and governance",
-      body: "I coordinate remediation across application and platform teams. I prioritize findings by exposure and severity, assign ownership and ask for evidence that the fix reached its intended environment.",
-      tags: ["Access control", "CI/CD", "Remediation"],
-    },
-    {
-      title: "AI engineering",
-      body: "I build review workflows that keep a proposed change, its source evidence and its tests together. A reviewer can see which checks ran and which questions remain open.",
-      tags: ["Agent workflows", "Code review", "Validation"],
-    },
-  ],
-  future:
-    "I’m exploring how an AI agent can show its work during a migration. My next question is whether a reviewer can trace every proposed page change back to the original content, a transformation rule and a validation result. I’m also studying where quantum computing might help with optimization problems.",
   career: [
     {
-      company: "AbbVie (Allergan Aesthetics)",
-      role: "AEM Cloud Architect / Sr. AEM Engineer",
-      period: "Oct 2022 — Present",
+      company: "AbbVie (Allergan Aesthetics)", role: "AEM Cloud Architect / Sr. AEM Engineer",
+      period: "Oct 2022 — Present", chapter: "Enterprise Platform Transformation",
       points: [
-        "Lead the AEM platform team for 100+ Allergan Aesthetics sites.",
-        "Architected the AEM 6.5 AMS → AEM as a Cloud Service migration with an 18-month phased roadmap.",
-        "Built a custom translation connector on AEM’s Translation Integration Framework (XLIFF).",
-        "Automated release checks with GitHub Actions and introduced AI-assisted code review and documentation.",
-        "Coordinate platform security remediation and review release readiness with application teams.",
+        "Architect and modernize enterprise digital platforms supporting multi-brand ecosystems.",
+        "Develop reusable capabilities, architecture standards and governance practices.",
+        "Guide cloud migration planning, delivery automation and AI-assisted engineering.",
+        "Collaborate across teams to strengthen platform security, operational reliability and engineering quality.",
       ],
     },
     {
-      company: "T. Rowe Price",
-      role: "Sr. AEM Engineer",
-      period: "Jun 2021 — Sep 2022",
+      company: "T. Rowe Price", role: "Sr. AEM Engineer",
+      period: "Jun 2021 — Sep 2022", chapter: "Enterprise Digital Modernization",
       points: [
-        "Moved deployments to Adobe Cloud Manager so the team could build and release through a shared pipeline.",
-        "Delivered content-as-a-service via the Assets HTTP API and designed Content Fragment models and editable templates.",
+        "Contributed to enterprise cloud deployment modernization and reusable content architecture.",
+        "Developed structured content models, components and API-driven content delivery capabilities.",
       ],
     },
     {
-      company: "T-Mobile",
-      role: "AEM Developer → Lead → Sr. Full Stack Developer",
-      period: "Oct 2015 — Jun 2021",
+      company: "T-Mobile", role: "AEM Developer → Technical Lead → Sr. Full Stack Developer",
+      period: "Oct 2015 — Jun 2021", chapter: "Engineering at Enterprise Scale",
       points: [
-        "Built the T-Mobile for Business marketing site with AWS-hosted DAM, Dynamic Media and Salesforce lead capture.",
-        "Led the Customer Care frontline app: jQuery → Angular with server-side rendering (Angular Universal).",
-        "Built the eServices shopping-cart experience on AEM and AngularJS.",
+        "Nearly six years of engineering across consumer and business Web, Customer Care and Retail Web applications.",
+        "Contributed to AEM and full-stack digital experiences, frontend modernization and enterprise integrations.",
+        "Led technical delivery and collaborated across product and engineering teams to build maintainable applications.",
       ],
     },
     {
-      company: "Adobe Systems",
-      role: "AEM Support Engineer",
-      period: "Oct 2014 — Oct 2015",
+      company: "Adobe Systems", role: "AEM Support Engineer",
+      period: "Oct 2014 — Oct 2015", chapter: "Mastering Enterprise Platforms",
       points: [
-        "Handled enterprise AEM escalations by tracing customer code, logs and deployment behavior to isolate the source of production issues.",
+        "Worked with enterprise customers to understand complex AEM technical challenges, diagnose issues and support platform reliability.",
+        "Built a foundation in enterprise architecture, troubleshooting and customer-focused engineering.",
       ],
     },
     {
-      company: "Covansys",
-      role: "Java Developer",
-      period: "Jun 2010 — Jun 2014",
+      company: "Covansys", role: "Java Developer",
+      period: "Jun 2010 — Jun 2014", chapter: "The Engineering Foundation",
       points: [
-        "Built J2EE modules for search, credit authentication and purchase flows (JSP, JMS/MQ, JDBC, PL/SQL).",
+        "Developed Java-based enterprise applications, transaction workflows, integrations and database-backed capabilities.",
       ],
     },
   ],
-
-  // Distinguish experimental work from publicly available products.
+  telecomDomains: [
+    { name: "Web", platforms: [
+      { name: "My T-Mobile", description: "Consumer self-service and engagement; AEM, frontend and full-stack integration.", url: "https://my.t-mobile.com/" },
+      { name: "T-Mobile for Business", description: "B2B digital experiences, content architecture, digital asset delivery and CRM lead capture.", url: "https://www.t-mobile.com/business" },
+    ] },
+    { name: "Care", platforms: [
+      { name: "Customer Care applications", description: "Frontline web application modernization, Angular and server-side rendering, content integration and technical leadership.", url: "" },
+    ] },
+    { name: "Retail", platforms: [
+      { name: "Retail Web applications", description: "Employee-facing web application engineering, enterprise integration and reusable development practices.", url: "" },
+    ] },
+  ],
+  whatIDo: [
+    { title: "Enterprise Architecture", body: "Design scalable, reusable platform capabilities and integration patterns that align business needs, digital experiences and long-term governance.", tags: ["Platform architecture", "Integration", "Multi-brand ecosystems"], flow: ["Business capabilities", "Platform design", "Digital experiences"] },
+    { title: "Cloud Transformation", body: "Approach cloud modernization with phased migration strategies, reusable deployment practices and readiness validation across cloud-native and hybrid environments.", tags: ["AEM Cloud Service", "Cloud Manager", "AWS", "Azure"], flow: ["Estate assessment", "Modernization roadmap", "Readiness review"] },
+    { title: "AI & Agentic Engineering", body: "Explore multi-agent workflows and AI-assisted engineering that combine intelligent automation, evidence-based validation and human oversight.", tags: ["LLMs", "Agentic workflows", "Prompt engineering"], flow: ["Scoped plan", "Human oversight", "Validated change"] },
+    { title: "Security & Governance", body: "Embed secure-by-design principles, DevSecOps practices, risk-based remediation and engineering governance throughout the delivery lifecycle.", tags: ["DevSecOps", "Security governance", "Snyk"], flow: ["Risk assessment", "Remediation", "Evidence-based review"] },
+    { title: "Digital Experience Platforms", body: "Develop enterprise content platforms, structured and headless content, omnichannel delivery, personalization and reusable content engineering.", tags: ["AEM", "Content Fragments", "Headless", "EDS"], flow: ["Content models", "Authoring", "Omnichannel delivery"] },
+    { title: "Full Stack Engineering", body: "Connect frontend applications, backend services and APIs with maintainable engineering patterns and reliable enterprise integrations.", tags: ["Java", "TypeScript", "React", "Angular", "REST"], flow: ["User interface", "Service APIs", "Enterprise integration"] },
+    { title: "Platform Engineering & DevOps", body: "Build repeatable engineering workflows through CI/CD, delivery orchestration, release validation and shared standards.", tags: ["GitHub Actions", "Cloud Manager", "Maven"], flow: ["Code", "Quality gates", "Release"] },
+    { title: "Reliability & Observability", body: "Improve operational visibility, performance and service continuity using monitoring, telemetry and evidence-driven engineering decisions.", tags: ["New Relic", "Splunk", "ELK"], flow: ["Telemetry", "Investigation", "Reliability improvements"] },
+    { title: "Edge Computing", body: "Explore distributed web delivery, CDN patterns, edge-native capabilities and intelligent caching for responsive experiences.", tags: ["CDN", "Caching", "Edge-native delivery"], flow: ["Content and services", "Edge delivery", "Audience"] },
+    { title: "Emerging Technology Research", body: "Study emerging AI, autonomous engineering and quantum computing to understand practical applications, limitations and opportunities.", tags: ["Quantum computing research", "Autonomous engineering"], flow: ["Research", "Experiment", "Evaluate"] },
+  ],
+  technologyGroups: [
+    { title: "Adobe ecosystem", tags: ["AEM 6.5", "AEM as a Cloud Service", "Edge Delivery Services", "Apache Sling", "OSGi", "JCR", "HTL"] },
+    { title: "Cloud & delivery", tags: ["AWS", "Azure", "Docker", "CDN"] },
+    { title: "AI engineering", tags: ["LLMs", "Agentic workflows", "Prompt engineering", "AI-assisted automation"] },
+    { title: "Backend", tags: ["Java", "Node.js", "REST"] },
+    { title: "Frontend", tags: ["React", "Angular", "TypeScript", "JavaScript"] },
+    { title: "DevSecOps", tags: ["GitHub Actions", "Cloud Manager", "Maven", "Snyk"] },
+    { title: "Observability", tags: ["New Relic", "Splunk", "ELK"] },
+    { title: "Enterprise integrations", tags: ["Salesforce", "Content APIs", "Translation frameworks"] },
+    { title: "Research & learning", tags: ["Quantum computing", "Autonomous engineering"] },
+  ],
+  leadershipHeading: "Leading Through Engineering Excellence",
+  leadershipIntro: "I believe engineering leadership starts with creating clarity, empowering engineers and establishing a shared vision for sustainable innovation. I combine architectural direction, hands-on engineering, strategic decisions and cross-functional collaboration to build engineering capabilities, strengthen standards and deliver reliable, secure enterprise solutions.",
+  leadership: [
+    { title: "Technology Strategy", body: "Connect architectural direction and technology decisions with business priorities and sustainable long-term roadmaps." },
+    { title: "Engineering Excellence", body: "Encourage maintainable engineering, quality standards, repeatable delivery practices and continuous improvement." },
+    { title: "Enterprise Transformation", body: "Guide teams through modernization with practical roadmaps, shared capabilities and thoughtful change management." },
+    { title: "Governance & Accountability", body: "Create clarity around ownership, design standards, risk, validation and responsible engineering decisions." },
+    { title: "Innovation Leadership", body: "Encourage experimentation and evidence-based adoption of new technologies while maintaining human oversight." },
+    { title: "Cross-Functional Collaboration", body: "Build shared understanding across architecture, engineering, product and business stakeholders." },
+  ],
+  leadershipFramework: [
+    { title: "Discover", body: "Understand the problem." },
+    { title: "Architect", body: "Design the solution." },
+    { title: "Align", body: "Build consensus." },
+    { title: "Execute", body: "Deliver incrementally." },
+    { title: "Validate", body: "Measure and verify." },
+    { title: "Evolve", body: "Improve continuously." },
+  ],
+  leadershipStatement: "Build platforms that scale, empower people to innovate, and create engineering practices that outlast individual projects.",
   products: [
-    {
-      title: "Fluxa",
-      type: "Migration engineering",
-      body: "I built a workflow that inventories a site, maps source pages to target structures and checks the result. A migration run can produce evidence for a reviewer before delivery.",
-      status: "In development",
-      stages: ["Discover", "Map", "Transform", "Validate"],
-      url: "",
-    },
-    {
-      title: "Nexora",
-      type: "AI engineering",
-      body: "I designed a workspace where an engineer can review a proposed plan, approve its scope and inspect the resulting changes. If the work expands, execution pauses for another decision.",
-      status: "Local prototype",
-      stages: ["Plan", "Approve", "Execute", "Review"],
-      url: "",
-    },
-    {
-      title: "GEO Intelligence",
-      type: "Content discovery",
-      body: "I’m testing how to evaluate whether a page gives answer engines enough context to interpret its content. A bounded crawl turns page-level observations into an editorial review list.",
-      status: "Local prototype",
-      stages: ["Sample", "Analyze", "Prioritize", "Review"],
-      url: "",
-    },
-    {
-      title: "Security Intelligence",
-      type: "Evidence review",
-      body: "This Nexora prototype groups code and configuration findings by the evidence behind them. I tested the workflow on controlled examples. Production effectiveness remains unverified.",
-      status: "Test fixtures only",
-      stages: ["Collect", "Correlate", "Review", "Report"],
-      url: "",
-    },
-    {
-      title: "Edge Innovation Lab",
-      type: "Edge computing",
-      body: "I use small experiments to compare routing, caching and response transformations at the edge. Each experiment pairs a behavior with tests that show when it should apply.",
-      status: "Experiments",
-      stages: ["Define", "Implement", "Test", "Compare"],
-      url: "",
-    },
-    {
-      title: "Sitecraft",
-      type: "Content operations",
-      body: "I’m exploring how authors could branch content, preview changes and request approval before publishing a shared experience.",
-      status: "Concept",
-      stages: ["Author", "Preview", "Approve", "Publish"],
-      url: "",
-    },
-    {
-      title: "Tomorrow AI Land",
-      type: "AI education",
-      body: "I built a learning experience that takes a concept from a guided lesson into a hands-on lab and then a project learners can extend.",
-      status: "Live learning site",
-      stages: ["Learn", "Build", "Test", "Share"],
-      url: "https://www.tomorrowailand.us/",
-    },
+    { title: "Intelligent Migration Engineering", type: "Modernization research", body: "Exploring AI-driven content migration, automated transformation, structured validation and scalable modernization workflows.", status: "In development", stages: ["Discover", "Transform", "Validate", "Review"], url: "" },
+    { title: "Agentic Engineering Systems", type: "AI research", body: "Researching intelligent engineering workflows with autonomous planning, controlled execution, automated validation and human oversight.", status: "Research", stages: ["Plan", "Approve", "Execute", "Validate"], url: "" },
+    { title: "Generative Engine Optimization", type: "Content discovery research", body: "Exploring how to structure, evaluate and optimize content for discovery across AI search and answer engines.", status: "Research", stages: ["Structure", "Evaluate", "Optimize", "Review"], url: "" },
+    { title: "AI-Driven Security Research", type: "Security research", body: "Exploring AI applications in software security, engineering governance and evidence-based risk assessment.", status: "Experimental", stages: ["Research", "Assess", "Validate", "Review"], url: "" },
+    { title: "Edge-Native Computing", type: "Distributed systems research", body: "Experimenting with distributed computing, edge-native applications, intelligent caching and modern web delivery.", status: "Research", stages: ["Hypothesize", "Experiment", "Test", "Evaluate"], url: "" },
+    { title: "Next-Generation Content Engineering", type: "Content engineering research", body: "Exploring intelligent authoring, collaborative workflows and modern publishing experiences.", status: "Concept research", stages: ["Author", "Collaborate", "Review", "Publish"], url: "" },
+    { title: "Tomorrow AI Land", type: "AI education", body: "A public AI education initiative focused on guided learning, hands-on labs, practical experimentation and projects.", status: "Public learning initiative", stages: ["Learn", "Experiment", "Build", "Share"], url: "https://www.tomorrowailand.us/" },
   ],
-
   work: [
-    {
-      title: "Cloud Service Migration",
-      org: "AbbVie",
-      body: "More than 100 sites shared an AEM 6.5 platform. A single cutover would have tied every site to the same release window.",
-      decision:
-        "I designed an 18-month migration roadmap with phased releases. I separated common OSGi configuration and pipeline changes from the work each site needed to validate.",
-      outcome:
-        "The roadmap gave teams a sequence for moving to AEM as a Cloud Service and a way to assess readiness by wave.",
-      stack: ["AEM Cloud Service", "Cloud Manager", "OSGi"],
-    },
-    {
-      title: "Multi-Market Content Platform",
-      org: "AbbVie",
-      body: "US and Canadian sites needed to share source content while retaining control over language and local changes.",
-      decision:
-        "I restructured AEM blueprints and live copies, then built a connector using the Translation Integration Framework to exchange XLIFF files.",
-      outcome:
-        "The markets share a content source and can route translations through an automated exchange while maintaining their local copies.",
-      stack: ["MSM", "TIF", "XLIFF"],
-    },
-    {
-      title: "Platform Observability",
-      org: "AbbVie",
-      body: "Intermittent server errors and unusual cache behavior were difficult to investigate after the traffic spike had passed.",
-      decision:
-        "I paired daily error reports with real-time traffic dashboards. The reports preserve the pattern over time while the dashboards show what is happening during an incident.",
-      outcome:
-        "Engineers could compare error patterns with traffic and cache behavior to narrow down where to investigate.",
-      stack: ["New Relic", "Splunk", "ELK"],
-    },
-    {
-      title: "T-Mobile for Business",
-      org: "T-Mobile",
-      body: "Marketing needed to manage rich media and hand prospective customer information to sales through the same web experience.",
-      decision:
-        "I connected AEM to an S3-backed asset library, used Dynamic Media for delivery and integrated form submissions with Salesforce.",
-      outcome:
-        "Authors could publish media through the content platform and sales teams received leads directly in Salesforce.",
-      stack: ["AEM", "AWS S3", "Salesforce"],
-    },
-    {
-      title: "Customer Care Frontline App",
-      org: "T-Mobile",
-      body: "Customer care representatives relied on a legacy jQuery application. The team needed a maintainable interface that could still use authored content.",
-      decision:
-        "I led the rebuild in Angular, used Angular Universal for server rendering and kept content management in AEM.",
-      outcome:
-        "The team moved the application to a component-based interface while preserving an independent publishing workflow for content editors.",
-      stack: ["Angular", "TypeScript", "Node.js"],
-    },
+    { title: "Enterprise Cloud Transformation", org: "AbbVie", industry: "Healthcare", body: "Modernize a multi-brand enterprise digital platform while maintaining continuity, stability and a clear path for teams adopting cloud services.", decision: "Contributed architecture leadership, phased modernization planning, reusable migration and deployment practices, readiness validation and cross-team coordination.", outcome: "A modernization roadmap and engineering practices supporting cloud adoption, standardized delivery and scalable platform evolution.", stack: ["AEM as a Cloud Service", "Cloud Manager", "Cloud architecture"], url: "" },
+    { title: "Global Multi-Brand Digital Platform", org: "AbbVie", industry: "Healthcare", body: "Support a diverse digital ecosystem across brands, languages and regions while balancing shared capabilities with local content needs.", decision: "Developed reusable content structures and components, localization and translation integration practices, and architecture guidance for governance and local ownership.", outcome: "Reusable content and localization capabilities supporting consistent digital experiences and flexible content operations.", stack: ["AEM", "Content architecture", "Localization"], url: "" },
+    { title: "Platform Reliability & Observability", org: "AbbVie", industry: "Healthcare", body: "Strengthen operational visibility, platform reliability and resilience to support sustainable enterprise digital operations.", decision: "Contributed proactive monitoring, reporting, observability practices and evidence-based investigation to inform engineering decisions.", outcome: "Dashboard and reporting capabilities supporting engineering visibility and ongoing operational improvement.", stack: ["New Relic", "Splunk", "ELK"], url: "" },
+    { title: "Financial Services Digital Modernization", org: "T. Rowe Price", industry: "Finance", body: "Modernize digital content engineering and deployment practices for enterprise financial services experiences.", decision: "Contributed cloud deployment practices, reusable content models and components, and API-driven content delivery.", outcome: "Structured content and deployment capabilities supporting reusable, flexible digital experiences.", stack: ["AEM", "Cloud Manager", "Headless", "REST", "Content Fragments"], url: "" },
+    { title: "Consumer Digital Experience Engineering", org: "T-Mobile", industry: "Telecom", body: "Support online consumer self-service and engagement through web experiences connecting content and application functionality.", decision: "Contributed AEM and full-stack engineering, frontend development, content management and application integration.", outcome: "Digital experience engineering capabilities supporting consumer engagement on My T-Mobile.", stack: ["AEM", "JavaScript", "Frontend", "Application integration"], url: "https://my.t-mobile.com/" },
+    { title: "Enterprise B2B Digital Experience", org: "T-Mobile", industry: "Telecom", body: "Connect business marketing, customer engagement and sales through rich digital experiences and enterprise services.", decision: "Contributed content architecture, AWS S3-based digital asset management, Dynamic Media delivery and Salesforce lead capture.", outcome: "Content, media delivery and CRM integration capabilities supporting B2B engagement.", stack: ["AEM", "AWS S3", "Dynamic Media", "Salesforce"], url: "https://www.t-mobile.com/business" },
+    { title: "Frontline Customer Care Modernization", org: "T-Mobile", industry: "Telecom", body: "Modernize frontline customer care web applications while supporting maintainable interfaces and independent content publishing.", decision: "Led migration from legacy web applications to component-driven Angular, introduced server-side rendering and supported AEM content integration.", outcome: "Component-based application architecture and content publishing capabilities supporting ongoing engineering and editorial workflows.", stack: ["Angular", "TypeScript", "Angular Universal", "Node.js", "AEM"], url: "" },
+    { title: "Enterprise Retail Applications", org: "T-Mobile", industry: "Telecom", body: "Support employee-facing retail digital experiences with maintainable web application engineering and enterprise integrations.", decision: "Contributed frontend and web application development, integration engineering and reusable development practices.", outcome: "Web engineering capabilities supporting employee-facing retail applications and consistent application development.", stack: ["Web applications", "Frontend engineering", "Enterprise integration"], url: "" },
   ],
-
-  stack: [
-    "AEM Cloud Service",
-    "Java",
-    "OSGi",
-    "Apache Sling",
-    "JCR",
-    "HTL",
-    "TypeScript",
-    "Angular",
-    "React",
-    "Node.js",
-    "GitHub Actions",
-    "Cloud Manager",
-    "Maven",
-    "Docker",
-    "AWS",
-    "Azure",
-    "New Relic",
-    "Splunk",
-    "Dispatcher",
-    "CDN",
-    "Salesforce",
-    "REST",
-    "Claude Code",
+  futureHeading: "Architecting the Next Era of Technology",
+  future: "I envision intelligent, adaptive and interconnected platforms where AI agents enhance human creativity and strategic thinking. My focus is on bridging research and practical adoption, continuously learning and exploring how emerging technologies can help organizations build, secure and operate their platforms more effectively.",
+  visionStatement: "The future is not something we wait for. It is something we engineer.",
+  researchAreas: [
+    { title: "Agentic Artificial Intelligence", status: "Active exploration" },
+    { title: "Autonomous Engineering", status: "Active exploration" },
+    { title: "Intelligent Enterprise Platforms", status: "Active exploration" },
+    { title: "AI-Native Cybersecurity", status: "Research" },
+    { title: "Distributed & Edge Computing", status: "Research and experiments" },
+    { title: "Quantum Computing", status: "Learning and research" },
   ],
-
+  roadmap: [
+    { title: "Foundation", body: "Enterprise architecture" },
+    { title: "Evolution", body: "AI-native engineering" },
+    { title: "Transformation", body: "Intelligent enterprise systems" },
+    { title: "Next frontier", body: "Quantum & emerging technology research" },
+  ],
+  personalStatement: "Never stop learning. Never stop engineering. Never stop innovating.",
   education: [
-    { degree: "M.S., Computer Science", place: "USA" },
-    { degree: "B.Tech, Computer Science", place: "India" },
+    { degree: "M.S., Computer Science", place: "University of Central Missouri", country: "United States" },
+    { degree: "B.Tech, Computer Science", place: "Jawaharlal Nehru Technological University Kakinada (JNTUK)", country: "India" },
   ],
+  learning: ["Artificial intelligence", "Quantum computing", "Enterprise architecture", "Engineering leadership", "Cybersecurity"],
+  contactHeading: "Great ideas begin with a conversation.",
+  contact: "I welcome opportunities to connect with technology leaders, architects, engineers and innovators to exchange ideas on architecture, engineering and emerging technology.",
+  resumeNote: "Résumé available upon request via LinkedIn.",
 };
+
+export type CaseStudy = (typeof profile.work)[number];
+export const industries = ["All", "Healthcare", "Finance", "Telecom"] as const;
+export type Industry = (typeof industries)[number];
+export function filterCaseStudies(industry: Industry, projects = profile.work) {
+  return industry === "All" ? projects : projects.filter((project) => project.industry === industry);
+}
