@@ -1,0 +1,136 @@
+/* The race introduction is deliberately scoped to the motor park, not /profile. */
+.motor-park.is-intro {
+  --intro-width: 42%;
+  background: #0a0908;
+}
+.motor-park.is-intro .world-stage {
+  inset: 0 0 0 var(--intro-width);
+  background: #130f10;
+  filter: sepia(.45) saturate(.85) contrast(1.12);
+  border-left: 1px solid #a7773b75;
+}
+.motor-park .race-poster {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: #15110d url(/race.jpg) center/cover no-repeat;
+}
+.motor-park.is-intro .race-poster { left: var(--intro-width); }
+.motor-park.is-intro .park-edge {
+  background: linear-gradient(90deg,#0a0908 0%,#0a0908 calc(var(--intro-width) - 12px),transparent calc(var(--intro-width) + 65px)),
+    linear-gradient(0deg,#090704db 0%,transparent 26%,transparent 84%,#080604a0);
+  animation: none;
+}
+.motor-park.is-intro .park-header { z-index: 2; left: clamp(20px,4vw,64px); }
+.motor-park.is-intro .welcome-card {
+  inset: 85px calc(100% - var(--intro-width)) 46px 0;
+  padding: 0 clamp(21px,4vw,64px);
+  max-width: none;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  animation: arrive .65s ease-out;
+}
+.motor-park.is-intro .intro-portrait {
+  flex: 0 0 clamp(95px,22vh,210px);
+  width: 100%;
+  background: linear-gradient(0deg,#0a0908,transparent 27%),linear-gradient(90deg,#0a0908aa,transparent 45%),url(/driver.jpg) 75% 28%/cover no-repeat;
+  border-top: 1px solid #b7874c66;
+  position: relative;
+}
+.motor-park.is-intro .welcome-card .park-eyebrow {
+  font: 600 clamp(10px,.95vw,13px)/1.55 var(--mono);
+  letter-spacing: .055em;
+  margin: 14px 0 10px;
+}
+.motor-park.is-intro .welcome-card .park-eyebrow::before { display: none; }
+.motor-park.is-intro .welcome-card h1 {
+  font: italic 1000 clamp(35px,min(5.7vw,9.5vh),98px)/.88 Arial,sans-serif;
+  letter-spacing: -.075em;
+  transform: none;
+  margin: 0 0 17px;
+}
+.motor-park.is-intro .welcome-card > p:not(.park-eyebrow) {
+  display: block;
+  font-size: clamp(12px,1.1vw,16px);
+  line-height: 1.5;
+  margin: 0;
+}
+.motor-park.is-intro .welcome-stats { display:grid; margin-top: 18px; max-width: none; gap: 10px; }
+.motor-park.is-intro .welcome-stats strong { font-size: clamp(19px,2vw,29px); }
+.motor-park.is-intro .welcome-stats span { color: #c8bca9; }
+.motor-park.is-intro .welcome-actions {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px;
+  margin: 19px 0 6px;
+}
+.motor-park.is-intro .welcome-actions button {
+  display: flex; align-items:center; justify-content:center; font-size: 12px;
+  clip-path: none; min-height: 44px; padding: 10px 8px; white-space: normal; text-align:center;
+  border-color: #ad85485e;
+}
+.motor-park.is-intro .welcome-actions .park-primary {
+  grid-column: 1/-1; justify-content: space-between; font-size: 16px;
+  min-height: 52px; padding: 12px 18px; background: linear-gradient(105deg,#ffe5ae,#f3b258);
+}
+.motor-park.is-intro .welcome-actions .park-primary span { font-size: 23px; }
+.motor-park.is-intro .welcome-controls { margin: 0; }
+.motor-park.is-intro .welcome-controls .kg-open { background: none; font-size: 10px; border-bottom-color:#b8874a66; }
+.motor-park .circuit-caption {
+  position:absolute; top: 90px; left: 50%; transform: translateX(-50%); z-index: 1;
+  display:flex; gap:9px; align-items:center; padding: 10px 13px;
+  background: #0a0908eb; border: 1px solid #c99a565e; color:#fff0d2;
+  font: 600 11px var(--mono); letter-spacing:.07em; text-transform:uppercase;
+  pointer-events:none; white-space:nowrap;
+}
+.motor-park.is-intro .circuit-caption { left:auto; right: 28px; top: 30px; transform:none; }
+.circuit-light { width: 8px; height: 8px; background:#eab065; border-radius:50%; animation: circuit-pulse 1.2s ease-in-out infinite; }
+.circuit-light.ready { background: #9ae6b4; box-shadow:0 0 10px #9ae6b488; animation:none; }
+@keyframes circuit-pulse { 50% { opacity:.35; } }
+.motor-park.is-intro .circuit-id {
+  position:absolute; left:calc(var(--intro-width) + 4vw); bottom:65px;
+  display:flex; flex-direction:column; pointer-events:none; color:#fff2d5;
+}
+.circuit-id strong { font: italic 900 clamp(72px,11vw,170px)/.85 Arial,sans-serif; color:#ffe4a4; letter-spacing:-.1em; text-shadow:0 4px 30px #0009; }
+.circuit-id span { font: 600 11px var(--mono); letter-spacing:.2em; margin-top:12px; }
+.motor-park.is-intro .park-footer { pointer-events:none; }
+@media(max-width: 900px) and (orientation:portrait) {
+  .motor-park.is-intro { --intro-stage: clamp(165px, 35dvh, 360px); }
+  .motor-park.is-intro .park-header { top: 14px; left: 18px; right: 18px; }
+  .motor-park.is-intro .world-stage, .motor-park.is-intro .race-poster { inset: 62px 0 auto; height: var(--intro-stage); border:0; }
+  .motor-park.is-intro .park-edge { background: linear-gradient(0deg,#0a0908 0%,#0a0908 calc(100% - var(--intro-stage) - 62px),transparent calc(100% - var(--intro-stage) - 15px)); }
+  .motor-park.is-intro .circuit-caption { top: 72px; right: 12px; font-size: 9px; padding: 8px; }
+  .motor-park.is-intro .circuit-id { top: calc(62px + var(--intro-stage) - 63px); bottom:auto; left: 18px; }
+  .circuit-id strong { font-size: 56px; }
+  .circuit-id span { display:none; }
+  .motor-park.is-intro .welcome-card {
+    inset: calc(62px + var(--intro-stage)) 0 0;
+    padding: 12px 20px 16px; display: grid;
+    grid-template-columns: minmax(0,1fr) 95px;
+    grid-template-rows: auto auto auto auto auto auto;
+    column-gap:12px; align-content: start; align-items: start;
+  }
+  .motor-park.is-intro .intro-portrait { grid-column: 2; grid-row: 1/3; height:100%; min-height:100px; background-position: 81% 25%; background-size: auto 110%; border:1px solid #a7773b65; }
+  .motor-park.is-intro .welcome-card .park-eyebrow { grid-column:1; grid-row:1; font-size:10px; margin:0 0 6px; }
+  .motor-park.is-intro .welcome-card h1 { grid-column:1; grid-row:2; font-size:clamp(36px,10vw,60px); margin:0 0 10px; }
+  .motor-park.is-intro .welcome-card > p:not(.park-eyebrow), .motor-park.is-intro .welcome-stats, .motor-park.is-intro .welcome-actions, .motor-park.is-intro .welcome-controls { grid-column:1/-1; }
+  .motor-park.is-intro .welcome-card > p:not(.park-eyebrow) { font-size:12px; margin-top:8px; }
+  .motor-park.is-intro .welcome-stats { margin-top:10px; }
+  .motor-park.is-intro .welcome-actions { margin-top:12px; }
+  .motor-park.is-intro .welcome-actions .park-primary { min-height:44px; padding-block:8px; }
+  .motor-park.is-intro .park-footer { display:none; }
+}
+@media(max-height: 660px) and (orientation:landscape) {
+  .motor-park.is-intro .welcome-card { inset-block:65px 25px; padding-inline:22px; }
+  .motor-park.is-intro .intro-portrait { flex-basis: 80px; }
+  .motor-park.is-intro .welcome-card h1 { font-size:clamp(30px,8vh,52px); margin-bottom:9px; }
+  .motor-park.is-intro .welcome-card .park-eyebrow { margin:7px 0 6px; }
+  .motor-park.is-intro .welcome-stats { margin-top:9px; }
+  .motor-park.is-intro .welcome-actions { margin-top:10px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .motor-park.is-intro .welcome-card, .circuit-light { animation:none; }
+}

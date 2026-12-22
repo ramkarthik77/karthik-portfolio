@@ -23,6 +23,7 @@ import "./experience-enhancements.css";
 import "./storytelling.css";
 import "./gold.css";
 import "./professional.css";
+import "./entrance.css";
 const Profile = lazy(() => import("./Profile"));
 const Circuit = lazy(() => import("./components/Circuit"));
 class SceneBoundary extends Component<
@@ -91,16 +92,22 @@ export default function App() {
       () => matchMedia("(prefers-reduced-motion: reduce)").matches,
     ),
     [flat, setFlat] = useState(false),
+    [sceneReady, setSceneReady] = useState(false),
     [manualPause, setManualPause] = useState(false);
   // The Quick profile lives at /profile so it can be shared and bookmarked.
   const setClassic = useCallback((on: boolean) => {
     setClassicState(on);
+    if (on) setSceneReady(false);
     const target = on ? PROFILE_PATH : "/";
     if (location.pathname !== target) history.pushState(null, "", target);
     window.scrollTo(0, 0);
   }, []);
   useEffect(() => {
-    const sync = () => setClassicState(onProfilePath());
+    const sync = () => {
+      const on = onProfilePath();
+      setClassicState(on);
+      if (on) setSceneReady(false);
+    };
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
@@ -162,16 +169,21 @@ export default function App() {
     setStop(null);
   }
   function start(tour = false) {
-    if (!audio.current) toggleSound();
     setIntro(false);
     setManualPause(false);
     setMode(tour ? "tour" : "free");
     if (tour) game.startTour();
     worldFocus.current?.focus();
+    if (!audio.current) toggleSound();
   }
   function toggleSound() {
     if (!audio.current) {
-      const engine = createEngine();
+      let engine: ReturnType<typeof createEngine>;
+      try {
+        engine = createEngine();
+      } catch {
+        return;
+      }
       audio.current = engine;
       engine.ready.catch(() => {
         void engine.context.close();
@@ -195,11 +207,11 @@ export default function App() {
     return () => cancelAnimationFrame(id);
   }, [game.state, paused, sound]);
   useEffect(() => {
-    if (!flat || classic || cameraMode !== "chase") return;
+    if (!flat || classic || (cameraMode !== "chase" && !intro)) return;
     let active = true,
       release: (() => void) | undefined;
     import("./world/model.js").then(({ liteTrack }) => {
-      if (active && lite.current)
+      if (active && lite.current) {
         release = liteTrack(
           lite.current,
           game.state,
@@ -207,19 +219,25 @@ export default function App() {
           paints[garage.paint].body,
           vehicle === "bike",
         );
+        setSceneReady(true);
+      }
     });
     return () => {
       active = false;
       release?.();
     };
-  }, [flat, classic, cameraMode, game.state, garage.paint, vehicle]);
+  }, [flat, classic, cameraMode, intro, game.state, garage.paint, vehicle]);
   useEffect(
     () => () => {
       void audio.current?.context.close();
     },
     [],
   );
-  const unavailable = useCallback(() => setFlat(true), []);
+  const unavailable = useCallback(() => {
+    setSceneReady(false);
+    setFlat(true);
+  }, []);
+  const ready = useCallback(() => setSceneReady(true), []);
   const [showGuide, setShowGuide] = useState(false);
   const speed = paused
     ? 0
@@ -243,6 +261,7 @@ export default function App() {
       : Math.min(1, 0.28 + (0.72 * (speed - lo)) / Math.max(1, hi - lo));
   const nitro = game.snapshot.nitro,
     boosting = !paused && game.snapshot.boosting;
+  const circuitVisible = sceneReady || (flat && !intro && cameraMode === "orbit");
   if (classic)
     return (
       <>
@@ -252,7 +271,7 @@ export default function App() {
       </>
     );
   return (
-    <div className={`motor-park theme-${mood}`}>
+    <div className={`motor-park theme-${mood}${intro ? " is-intro" : ""}`}>
       <div
         className={
           "speed-lines" + (boosting && !reduced && !intro ? " on" : "")
@@ -275,7 +294,7 @@ export default function App() {
         tabIndex={-1}
         aria-label="Driving area. WASD or arrows to drive, space to brake or drift, shift for nitro, E to interact, M for map."
       >
-        {flat && cameraMode === "chase" ? (
+        {flat && (cameraMode === "chase" || intro) ? (
           <canvas className="kg-lite" ref={lite} />
         ) : flat ? (
           <div className="flat-world">
@@ -288,14 +307,7 @@ export default function App() {
           </div>
         ) : (
           <SceneBoundary onUnavailable={unavailable}>
-            <Suspense
-              fallback={
-                <div className="park-loading">
-                  <span />
-                  Building your world…
-                </div>
-              }
-            >
+            <Suspense fallback={null}>
               <Circuit
                 state={game.state}
                 vehicle={vehicle}
@@ -306,12 +318,21 @@ export default function App() {
                 low={low}
                 intro={intro}
                 garage={garage}
+                onReady={ready}
               />
             </Suspense>
           </SceneBoundary>
         )}
       </div>
+      {!circuitVisible && <div className="race-poster" aria-hidden="true" />}
       <div className="park-edge" />
+      {(intro || !circuitVisible) && (
+        <div className="circuit-caption" role="status">
+          <span className={circuitVisible ? "circuit-light ready" : "circuit-light"} />
+          {circuitVisible ? (flat ? "Lightweight circuit" : "Live 3D circuit") : "Preparing the circuit…"}
+        </div>
+      )}
+      {intro && <div className="circuit-id" aria-hidden="true"><strong>07</strong><span>{vehicle === "car" ? "KG07 • MOTOR PARK" : "KG07 • MOTORCYCLE"}</span></div>}
       <header className="park-header">
         <button
           className="park-brand"
@@ -412,7 +433,8 @@ export default function App() {
       )}
       {intro ? (
         <section className="welcome-card">
-          <p className="park-eyebrow">07 / {profile.role}</p>
+          <div className="intro-portrait" role="img" aria-label="Karthik Guduri in a black and gold racing suit" />
+          <p className="park-eyebrow">{profile.role}</p>
           <h1>
             KARTHIK
             <br />
@@ -424,7 +446,7 @@ export default function App() {
           </div>
           <div className="welcome-actions">
             <button className="park-primary" onClick={() => start()}>
-              Let’s drive <span>↗</span>
+              Let’s drive <span aria-hidden="true">→</span>
             </button>
             <button onClick={() => start(true)}>Show me around →</button>
             <button
