@@ -31,7 +31,6 @@ type Props = {
   low: boolean;
   intro: boolean;
   garage: Garage;
-  onReady: () => void;
 };
 
 /** ?quality=high|medium|low pins the render tier (useful for demos and screenshots). */
@@ -94,15 +93,13 @@ function World({
   tier,
   intro,
   garage,
-  onReady,
 }: Omit<Props, "low"> & { tier: Tier }) {
   const rig = useRef<THREE.Group>(null),
     lean = useRef<THREE.Group>(null);
   const cameraPosition = useMemo(() => new THREE.Vector3(), []),
     target = useMemo(() => new THREE.Vector3(), []),
     look = useMemo(() => new THREE.Vector3(), []);
-  const firstFrame = useRef(true);
-  useFrame(({ camera, clock, size }, delta) => {
+  useFrame(({ camera, clock }, delta) => {
     const s = state.current;
     const speed = Math.hypot(s.vx, s.vz);
     if (rig.current) {
@@ -129,23 +126,23 @@ function World({
         0.66 + s.y,
         s.z + Math.cos(s.heading) * 5,
       );
-    } else if (intro) {
-      // A close three-quarter tracking shot at the actual player vehicle.
-      const t = reduced ? 0 : clock.elapsedTime;
-      const angle = s.heading - 0.95 + Math.sin(t * 0.18) * 0.32;
-      const radius = size.width / size.height < 1 ? 10.5 : 8.2;
+    } else if (intro && !reduced) {
+      // Slow crane move over the park while the welcome card is up.
+      const t = clock.elapsedTime;
+      const angle = 0.71 + Math.sin(t * 0.07) * 0.32;
+      const radius = 58 + Math.sin(t * 0.05) * 6;
       cameraPosition.set(
         s.x + Math.sin(angle) * radius,
-        s.y + 3.15 + Math.sin(t * 0.13) * 0.3,
+        44 + Math.sin(t * 0.09) * 4,
         s.z + Math.cos(angle) * radius,
       );
-      target.set(s.x, s.y + 0.85, s.z);
+      target.set(s.x, 0, s.z - 5);
     } else {
-      cameraPosition.set(s.x + 36, 38, s.z + 42);
-      target.set(s.x, 1, s.z - 5);
+      cameraPosition.set(s.x + 36, intro ? 48 : 38, s.z + 42);
+      target.set(s.x, intro ? 0 : 1, s.z - 5);
     }
     const blend =
-      firstFrame.current || reduced || (chase && camera.position.y > 10)
+      reduced || (chase && camera.position.y > 10)
         ? 1
         : 1 - Math.exp(-Math.min(delta, 0.08) * (chase ? 8 : 3));
     camera.position.lerp(cameraPosition, blend);
@@ -157,10 +154,6 @@ function World({
       camera.position.y += (Math.random() - 0.5) * k;
     }
     camera.lookAt(look);
-    if (firstFrame.current) {
-      firstFrame.current = false;
-      requestAnimationFrame(onReady);
-    }
     // Widen the lens with speed in the chase view for a sense of pace, more on nitro.
     if (camera instanceof THREE.PerspectiveCamera) {
       const fov = chase
@@ -250,10 +243,6 @@ function World({
           intensity={mood === "night" ? 1.5 : 2.5}
         />
       </Environment>
-      {intro && <group position={[state.current.x, state.current.y, state.current.z]}>
-        <pointLight position={[4, 4, 4]} color="#ffd6a0" intensity={145} distance={20} />
-        <pointLight position={[-3, 3, -5]} color="#b6c7ff" intensity={85} distance={14} />
-      </group>}
       <Scenery mood={mood} state={state} near={near} />
       <DriftFX state={state} vehicle={vehicle} mood={mood} reduced={reduced} />
       <group ref={rig}>
@@ -306,7 +295,7 @@ function World({
 function Circuit(props: Props) {
   const [pinned] = useState(pinnedTier);
   const [adaptive, setAdaptive] = useState<Tier>(deviceTier);
-  const tier: Tier = pinned ?? (props.low ? "low" : props.intro && adaptive === "high" ? "medium" : adaptive);
+  const tier: Tier = pinned ?? (props.low ? "low" : adaptive);
   const stepDown = () => setAdaptive((t) => (t === "high" ? "medium" : "low"));
   return (
     <Canvas
@@ -336,7 +325,6 @@ function Circuit(props: Props) {
         intro={props.intro}
         tier={tier}
         garage={props.garage}
-        onReady={props.onReady}
       />
     </Canvas>
   );
