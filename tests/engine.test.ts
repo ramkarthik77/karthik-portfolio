@@ -33,3 +33,18 @@ test("launch, sustained boost and lift flames die out at idle", () => {
   for (let i = 0; i < 60; i++) tick();
   assert.equal(s.flame, 0);
 });
+
+test("V10 model follows launch, throttle, gear shifts and redline", async () => {
+  const { v10Frame } = await import("../src/world/engine.ts");
+  const idle = v10Frame(0, 0, false);
+  assert.equal(idle.rpm, 3700);
+  assert.ok(v10Frame(0, 1, false).rpm > idle.rpm);
+  assert.ok(v10Frame(27 / 3.6, 1, false).rpm > v10Frame(28 / 3.6, 1, false).rpm);
+  assert.ok(v10Frame(10, 1, true).rpm > v10Frame(10, 1, false).rpm);
+  for (let kmh = 0; kmh <= 200; kmh++) {
+    const f = v10Frame(kmh / 3.6, 1, true);
+    assert.ok(f.rpm >= 3700 && f.rpm <= 19000);
+    assert.equal(f.firingHz, f.rpm / 12);
+    assert.ok(f.volume > 0 && f.volume <= 1);
+  }
+});
