@@ -188,20 +188,12 @@ export default function App() {
       audio.current?.update(
         game.state.current,
         sound && !paused && !document.hidden,
-        vehicle,
       );
       id = requestAnimationFrame(tick);
     }
-    const visibility = () => {
-      if (document.hidden) audio.current?.update(game.state.current, false, vehicle);
-    };
-    document.addEventListener("visibilitychange", visibility);
     tick();
-    return () => {
-      cancelAnimationFrame(id);
-      document.removeEventListener("visibilitychange", visibility);
-    };
-  }, [game.state, paused, sound, vehicle]);
+    return () => cancelAnimationFrame(id);
+  }, [game.state, paused, sound]);
   useEffect(() => {
     if (!flat || classic || cameraMode !== "chase") return;
     let active = true,
