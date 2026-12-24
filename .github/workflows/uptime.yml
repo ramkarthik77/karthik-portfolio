@@ -1,0 +1,25 @@
+name: Uptime check
+
+# GitHub emails the owner when a scheduled run fails.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the page, its code and the photo
+        shell: bash
+        run: |
+          site=https://karthik-guduri-portfolio.pages.dev
+          fetch() { curl --fail --silent --show-error --location --max-time 20 --retry 4 --retry-all-errors --retry-delay 15 "$@"; }
+          page=$(fetch "$site/") || { echo '::error::The portfolio is down.'; exit 1; }
+          grep -q 'Karthik Guduri' <<< "$page" || { echo '::error::The home page is wrong.'; exit 1; }
+          script=$(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' <<< "$page" | head -1)
+          [[ -n "$script" ]] && fetch "$site$script" -o /dev/null || { echo '::error::The page code is missing.'; exit 1; }
+          fetch "$site/pilot.jpg" -o /dev/null || { echo '::error::The home page photo is missing.'; exit 1; }
