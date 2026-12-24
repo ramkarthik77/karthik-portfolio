@@ -222,7 +222,6 @@
   border: 1px solid #fff7e8;
   border-radius: 20px;
   box-shadow: 0 12px 45px #364c4a17;
-  backdrop-filter: blur(12px);
 }
 .park-eyebrow {
   font-size: 10px;

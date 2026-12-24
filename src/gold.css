@@ -10,8 +10,8 @@
 .motor-park:has(.welcome-card) .park-edge {
   background:
     linear-gradient(0deg, #080604cc, transparent 28%, transparent 87%, #0008),
-    linear-gradient(90deg, #040302ed, transparent 70%),
-    url(/driver.jpg) 73% top/cover no-repeat,
+    linear-gradient(90deg, #040302f2 24%, #040302c4 44%, transparent 68%),
+    url(/pilot.jpg) 73% top/cover no-repeat,
     #070604;
   animation: ignite 0.8s ease-out;
 }
@@ -80,6 +80,8 @@
   color: transparent;
   background: linear-gradient(#ffe6b5, #db8e37);
   background-clip: text;
+  /* room for the slanted last letter, which the text clip would cut off */
+  padding-right: 0.14em;
 }
 .motor-park .welcome-card > p:not(.park-eyebrow) {
   color: #eee6d9;
@@ -146,7 +148,7 @@
         #080604ee 61%,
         #080604 80%
       ),
-      url(/driver.jpg) 81% top/auto 68% no-repeat,
+      url(/pilot.jpg) 81% top/auto 68% no-repeat,
       #080604;
   }
   .motor-park .welcome-card {
@@ -198,7 +200,7 @@
   .motor-park:has(.welcome-card) .park-edge {
     background:
       linear-gradient(90deg, #000c, transparent),
-      url(/driver.jpg) 72% top/cover;
+      url(/pilot.jpg) 72% top/cover;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -227,7 +229,7 @@
   --hairpin: url(/track.jpg);
   --visor: url(/helmet.jpg);
   --car: url(/race.jpg);
-  --pilot: url(/driver.jpg);
+  --pilot: url(/pilot.jpg);
   --muted: #d0c6b9;
 }
 .nav {
